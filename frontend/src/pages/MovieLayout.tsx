@@ -1,15 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { TVSidebar } from '../components/TVSidebar';
 import { PageTransition } from '../components/PageTransition';
 import { Footer } from '../components/Footer';
 import { Icon, icons } from '../components/Icon';
 import { HeaderSearchBar } from '../components/HeaderSearchBar';
+import { usePullToRefresh } from '../hooks/usePullToRefresh';
+import { clearHomeCache } from './tabs/HomeTab';
+import { clearSingleCache } from './tabs/SingleMoviesTab';
+import { clearSeriesCache } from './tabs/SeriesMoviesTab';
 import { theme } from '../styles/theme';
 
 export function MovieLayout() {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -20,6 +26,25 @@ export function MovieLayout() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Clearing module caches plus a new key remounts the active tab and refetches data.
+  const handleRefresh = useCallback(() => {
+    clearHomeCache();
+    clearSingleCache();
+    clearSeriesCache();
+    setRefreshKey((key) => key + 1);
+  }, []);
+
+  const {
+    pullDistance,
+    isRefreshing,
+    onTouchStart,
+    onTouchMove,
+    onTouchEnd,
+    onTouchCancel,
+  } = usePullToRefresh(scrollRef, handleRefresh, { enabled: isMobile });
+
+  const showIndicator = pullDistance > 0 || isRefreshing;
 
   return (
     <div className="page-enter" style={{
@@ -41,16 +66,26 @@ export function MovieLayout() {
         />
 
         {/* Main Content Area */}
-        <div className="scrollable-content" style={{
-          marginLeft: isMobile ? 0 : theme.sidebar.width,
-          width: isMobile ? '100%' : `calc(100vw - ${theme.sidebar.width})`,
-          height: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          overflowY: 'auto',
-          boxSizing: 'border-box',
-          transition: 'margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-        }}>
+        <div
+          ref={scrollRef}
+          className="scrollable-content"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchCancel}
+          style={{
+            marginLeft: isMobile ? 0 : theme.sidebar.width,
+            width: isMobile ? '100%' : `calc(100vw - ${theme.sidebar.width})`,
+            height: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflowY: 'auto',
+            overscrollBehaviorY: 'contain',
+            position: 'relative',
+            boxSizing: 'border-box',
+            transition: 'margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          }}
+        >
           {/* Top Header Bar: Left Menu (Mobile) | Center SearchBar | Right Logo Only (Mobile) */}
           <header style={{
             width: '100%',
@@ -113,13 +148,56 @@ export function MovieLayout() {
             )}
           </header>
 
+          {/* Pull-to-refresh indicator */}
+          {showIndicator && (
+            <div style={{
+              position: 'absolute',
+              top: '68px',
+              left: 0,
+              right: 0,
+              zIndex: 45,
+              display: 'flex',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+              transform: `translateY(${Math.max(0, pullDistance - 48)}px)`,
+              opacity: isRefreshing ? 1 : Math.min(pullDistance / 48, 1),
+              transition: isRefreshing ? 'transform 0.2s ease, opacity 0.2s ease' : 'none',
+            }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '8px 14px',
+                borderRadius: theme.radius.full,
+                backgroundColor: theme.colors.bgElevated,
+                border: `1px solid ${theme.colors.borderLight}`,
+                boxShadow: theme.shadow.md,
+                color: theme.colors.accent,
+                fontSize: '13px',
+                fontWeight: 600,
+              }}>
+                <Icon
+                  name={icons.loading}
+                  size={16}
+                  color={theme.colors.accent}
+                  spin={isRefreshing || pullDistance >= 64}
+                />
+                {isRefreshing
+                  ? 'Đang làm mới...'
+                  : pullDistance >= 64
+                    ? 'Buông để làm mới'
+                    : 'Kéo để làm mới'}
+              </div>
+            </div>
+          )}
+
           <div style={{
             padding: isMobile ? '16px 14px 0' : '28px 40px 0',
             flex: '1 0 auto',
             width: '100%',
             boxSizing: 'border-box',
           }}>
-            <PageTransition className="page-enter-fast">
+            <PageTransition key={refreshKey} className="page-enter-fast">
               <Outlet />
             </PageTransition>
           </div>

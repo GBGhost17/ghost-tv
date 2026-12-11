@@ -15,6 +15,11 @@ import { useFavorites } from '../../services/favorites';
 
 let globalHomeCache: { watching: MovieItem[]; news: MovieItem[]; catalog: MovieItem[] } | null = null;
 
+/** Drop the in-memory cache so the next mount fetches fresh data. */
+export function clearHomeCache() {
+  globalHomeCache = null;
+}
+
 export function HomeTab() {
   const [watchingMovies, setWatchingMovies] = useState<MovieItem[]>([]);
   const [newMovies, setNewMovies] = useState<MovieItem[]>(globalHomeCache?.news || []);
