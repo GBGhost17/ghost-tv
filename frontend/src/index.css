@@ -94,8 +94,23 @@ select {
   box-shadow: 0 0 0 3px var(--gt-accent-soft);
 }
 
-footer a:hover {
+/* Footer navigation links: calm at rest, gently animated on hover. */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--gt-text-secondary);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color var(--gt-transition), transform var(--gt-transition), text-decoration-color var(--gt-transition);
+}
+
+.footer-link:hover {
   color: var(--gt-accent);
+  transform: translateX(4px);
+  text-decoration-color: var(--gt-accent-soft);
 }
 
 /* ── Locally bundled icons ── */
