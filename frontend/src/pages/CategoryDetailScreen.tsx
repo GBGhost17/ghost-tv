@@ -84,7 +84,7 @@ export function CategoryDetailScreen() {
 
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         {hasMore && !loading ? (
-          <ActionButton onClick={() => setPage((p) => p + 1)} size="lg">
+          <ActionButton onClick={() => setPage((p) => p + 1)} size="lg" variant="soft">
             Xem thêm
           </ActionButton>
         ) : !hasMore && movies.length > 0 ? (

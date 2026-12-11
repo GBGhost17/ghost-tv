@@ -109,7 +109,7 @@ export function SingleMoviesTab() {
 
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         {hasMore ? (
-          <ActionButton onClick={handleLoadMore} size="lg">
+          <ActionButton onClick={handleLoadMore} size="lg" variant="soft">
             Xem thêm
           </ActionButton>
         ) : movies.length > 0 ? (

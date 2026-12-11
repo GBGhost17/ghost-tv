@@ -4,7 +4,8 @@ import { theme } from '../../styles/theme';
 interface ActionButtonProps {
   onClick: () => void;
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  /** `soft` is a calm, tinted style for secondary actions such as "Xem thêm". */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'soft';
   size?: 'sm' | 'md' | 'lg';
   icon?: ReactNode;
   fullWidth?: boolean;
@@ -27,13 +28,23 @@ export function ActionButton({
     primary: isHovered ? theme.colors.accentStrong : theme.colors.accent,
     secondary: isHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
     ghost: isHovered ? theme.colors.bgHover : 'transparent',
+    soft: isHovered ? theme.colors.accentHover : theme.colors.accentSoft,
   };
 
   const foreground = {
     primary: theme.colors.onAccent,
     secondary: isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
     ghost: isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+    soft: isHovered ? theme.colors.accentStrong : theme.colors.accent,
   };
+
+  const borderColor = variant === 'ghost'
+    ? (isHovered ? theme.colors.borderLight : 'transparent')
+    : variant === 'primary'
+      ? theme.colors.accent
+      : variant === 'soft'
+        ? theme.colors.accentSoft
+        : theme.colors.borderLight;
 
   return (
     <button
@@ -47,13 +58,12 @@ export function ActionButton({
         fontSize: fontSize[size],
         backgroundColor: background[variant],
         color: foreground[variant],
-        border: variant === 'ghost' ? '1px solid transparent' : '1px solid',
-        borderColor: variant === 'ghost'
-          ? (isHovered ? theme.colors.borderLight : 'transparent')
-          : (variant === 'primary' ? theme.colors.accent : theme.colors.borderLight),
-        borderRadius: theme.radius.sm,
+        border: '1px solid',
+        borderColor,
+        borderRadius: variant === 'soft' ? theme.radius.full : theme.radius.sm,
         cursor: 'pointer',
-        fontWeight: 700,
+        fontWeight: variant === 'soft' ? 600 : 700,
+        letterSpacing: variant === 'soft' ? '0.01em' : 'normal',
         outline: 'none',
         display: 'inline-flex',
         alignItems: 'center',
@@ -61,7 +71,9 @@ export function ActionButton({
         gap: '8px',
         width: fullWidth ? '100%' : 'fit-content',
         transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
+        boxShadow: variant === 'soft'
+          ? (isHovered ? theme.shadow.sm : 'none')
+          : (isHovered ? theme.shadow.md : theme.shadow.sm),
         transition: `all ${theme.transition.normal}`,
       }}
     >

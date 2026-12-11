@@ -21,6 +21,7 @@ export const theme = {
     accent: '#38bdf8',
     accentStrong: '#7dd3fc',
     accentSoft: 'rgba(56, 189, 248, 0.14)',
+    accentHover: 'rgba(56, 189, 248, 0.22)',
     accentMuted: 'rgba(56, 189, 248, 0.08)',
     onAccent: '#04121f',
 
@@ -118,6 +119,7 @@ const CSS_VARIABLES: Record<string, string> = {
   '--gt-accent': theme.colors.accent,
   '--gt-accent-strong': theme.colors.accentStrong,
   '--gt-accent-soft': theme.colors.accentSoft,
+  '--gt-accent-hover': theme.colors.accentHover,
   '--gt-on-accent': theme.colors.onAccent,
   '--gt-text-primary': theme.colors.textPrimary,
   '--gt-text-secondary': theme.colors.textSecondary,

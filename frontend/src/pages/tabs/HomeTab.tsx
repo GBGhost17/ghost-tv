@@ -157,7 +157,7 @@ export function HomeTab() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: theme.spacing.sm }}>
             {hasMore ? (
-              <ActionButton onClick={handleLoadMore} size="lg" variant="primary">
+              <ActionButton onClick={handleLoadMore} size="lg" variant="soft">
                 Xem thêm
               </ActionButton>
             ) : (
