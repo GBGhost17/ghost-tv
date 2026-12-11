@@ -1,5 +1,6 @@
 // src/components/MenuCard.tsx
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { theme } from '../styles/theme';
 
 interface MenuCardProps {
   title: string;
@@ -8,7 +9,7 @@ interface MenuCardProps {
   onEnter: () => void;
 }
 
-export const MenuCard: React.FC<MenuCardProps> = ({ title, subtitle, icon, onEnter }) => {
+export function MenuCard({ title, subtitle, icon, onEnter }: MenuCardProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -19,13 +20,13 @@ export const MenuCard: React.FC<MenuCardProps> = ({ title, subtitle, icon, onEnt
       style={{
         width: '400px',
         height: '250px',
-        borderRadius: '16px',
-        border: '4px solid #334155',
-        transform: isHovered ? 'translateY(-6px) scale(1.01)' : 'translateY(0) scale(1)',
-        boxShadow: isHovered ? '0 18px 34px rgba(0, 0, 0, 0.45)' : '0 4px 6px rgba(0,0,0,0.3)',
-        borderColor: isHovered ? '#38bdf8' : '#334155',
-        backgroundColor: isHovered ? '#111c32' : '#0f172a',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
+        borderRadius: theme.radius.xl,
+        border: '1px solid',
+        borderColor: isHovered ? theme.colors.accent : theme.colors.border,
+        backgroundColor: isHovered ? theme.colors.bgElevated : theme.colors.bgPrimary,
+        transform: isHovered ? 'translateY(-6px)' : 'translateY(0)',
+        boxShadow: isHovered ? theme.shadow.lg : theme.shadow.sm,
+        transition: `all ${theme.transition.normal}`,
         cursor: 'pointer',
         display: 'flex',
         flexDirection: 'column',
@@ -34,11 +35,11 @@ export const MenuCard: React.FC<MenuCardProps> = ({ title, subtitle, icon, onEnt
         gap: '15px',
       }}
     >
-      <span style={{ fontSize: '48px' }}>{icon}</span>
+      <span style={{ fontSize: '48px', lineHeight: 1 }}>{icon}</span>
       <div style={{ textAlign: 'center' }}>
-        <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#f8fafc', marginBottom: '5px' }}>{title}</h2>
-        <p style={{ fontSize: '14px', color: '#94a3b8' }}>{subtitle}</p>
+        <h2 style={{ fontSize: '24px', fontWeight: 700, color: theme.colors.textPrimary, marginBottom: '5px' }}>{title}</h2>
+        <p style={{ fontSize: '14px', color: theme.colors.textSecondary }}>{subtitle}</p>
       </div>
     </div>
   );
-};
+}

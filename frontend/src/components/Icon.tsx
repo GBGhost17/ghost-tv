@@ -1,7 +1,8 @@
+import { fallbackIcon, localIcons } from '../styles/resources';
 import { theme } from '../styles/theme';
 
 interface IconProps {
-  /** Iconify icon name, e.g. "mdi:home" */
+  /** Icon name from the local registry (see `icons` below). */
   name: string;
   size?: number;
   color?: string;
@@ -10,27 +11,38 @@ interface IconProps {
 }
 
 /**
- * Fetches flat-style SVG icons via Iconify API (similar to Flaticon style).
- * @see https://iconify.design/docs/api/svg.html
+ * Renders a locally bundled SVG icon.
+ *
+ * The icon markup is inlined (instead of loaded through an `<img>`) so the
+ * SVG's `currentColor` resolves against the `color` prop. No network request
+ * is involved, which keeps the UI fully functional when external services are
+ * unavailable. Unknown names degrade to a neutral bundled glyph.
  */
 export function Icon({ name, size = 24, color = theme.colors.textPrimary, className, spin }: IconProps) {
-  const encodedColor = encodeURIComponent(color);
-  const src = `https://api.iconify.design/${name}.svg?color=${encodedColor}&width=${size}&height=${size}`;
+  const svg = localIcons[name] ?? fallbackIcon;
+  const classes = `icon-img${spin ? ' icon-spin' : ''}${className ? ` ${className}` : ''}`;
 
   return (
-    <img
-      src={src}
-      alt=""
-      width={size}
-      height={size}
-      draggable={false}
-      className={`icon-img${spin ? ' icon-spin' : ''}${className ? ` ${className}` : ''}`}
-      style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
+    <span
+      className={classes}
+      aria-hidden="true"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: size,
+        height: size,
+        color,
+        flexShrink: 0,
+        verticalAlign: 'middle',
+        lineHeight: 0,
+      }}
+      dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
 }
 
-/** Centralized icon name registry */
+/** Centralized icon name registry (all names resolve to local resources). */
 export const icons = {
   home: 'mdi:home-outline',
   search: 'mdi:magnify',

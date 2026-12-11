@@ -3,42 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { fetchMovies } from '../../services/api';
 import type { MovieItem } from '../../services/api';
 import { MovieCard } from '../../components/MovieCard';
+import { HorizontalMovieRow } from '../../components/HorizontalMovieRow';
 import { Icon, icons } from '../../components/Icon';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { ActionButton } from '../../components/ui/ActionButton';
 import { theme } from '../../styles/theme';
 
-import { useDraggableScroll } from '../../hooks/useDraggableScroll';
 import { getHistory } from '../../services/history';
 import { useFavorites } from '../../services/favorites';
 
 let globalHomeCache: { watching: MovieItem[]; news: MovieItem[]; catalog: MovieItem[] } | null = null;
-
-function HorizontalMovieRow({ title, iconName, movies, onSelectMovie }: {
-  title: string; iconName: string; movies: MovieItem[]; onSelectMovie: (slug: string) => void;
-}) {
-  const scrollRef = useDraggableScroll<HTMLDivElement>();
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      <h2 className="section-title">
-        <Icon name={iconName} size={24} color={theme.colors.accent} />
-        {title}
-      </h2>
-      <div ref={scrollRef} className="horizontal-scroll">
-        {movies.map((movie) => (
-          <div key={movie.id} className="horizontal-card-item">
-            <MovieCard
-              title={movie.name}
-              thumbUrl={movie.thumb_url}
-              onEnter={() => onSelectMovie(movie.slug)}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function HomeTab() {
   const [watchingMovies, setWatchingMovies] = useState<MovieItem[]>([]);
@@ -52,7 +27,7 @@ export function HomeTab() {
   const { favorites } = useFavorites();
 
   useEffect(() => {
-    // Read watch history from localStorage
+    // Read watch history from local storage and map it to movie cards.
     const rawHistory = getHistory();
     const mappedHistory: MovieItem[] = rawHistory.slice(0, 10).map((item) => ({
       id: item.id,
@@ -93,7 +68,7 @@ export function HomeTab() {
 
   const handleLoadMore = async () => {
     if (displayCount < catalogMovies.length) {
-      setDisplayCount(prev => Math.min(prev + 12, catalogMovies.length));
+      setDisplayCount((prev) => Math.min(prev + 12, catalogMovies.length));
       return;
     }
     try {
@@ -103,7 +78,7 @@ export function HomeTab() {
         const updated = [...catalogMovies, ...res.items];
         setCatalogMovies(updated);
         if (globalHomeCache) globalHomeCache.catalog = updated;
-        setDisplayCount(prev => prev + 12);
+        setDisplayCount((prev) => prev + 12);
         setCurrentPage(nextPage);
       } else {
         setHasMore(false);
@@ -113,11 +88,10 @@ export function HomeTab() {
     }
   };
 
+  const openMovie = (slug: string) => navigate(`/player/${slug}`);
+
   return (
-    <div style={{
-      display: 'flex', flexDirection: 'column', gap: '36px',
-      width: '100%', boxSizing: 'border-box',
-    }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.lg, width: '100%', boxSizing: 'border-box' }}>
       <PageHeader
         icon={icons.home}
         title="Trang chủ"
@@ -132,14 +106,14 @@ export function HomeTab() {
           title="Phim đang xem"
           iconName={icons.play}
           movies={watchingMovies}
-          onSelectMovie={(slug) => navigate(`/player/${slug}`)}
+          onSelectMovie={openMovie}
         />
       )}
 
       {favorites.length > 0 && (
         <HorizontalMovieRow
           title="Phim yêu thích"
-          iconName={icons.heart}
+          iconName={icons.heartOutline}
           movies={favorites.slice(0, 15).map((f) => ({
             id: f.id,
             name: f.name,
@@ -147,7 +121,7 @@ export function HomeTab() {
             thumb_url: f.thumb_url,
             current_episode: f.current_episode || '',
           }))}
-          onSelectMovie={(slug) => navigate(`/player/${slug}`)}
+          onSelectMovie={openMovie}
         />
       )}
 
@@ -156,14 +130,14 @@ export function HomeTab() {
           title="Mới cập nhật"
           iconName={icons.fire}
           movies={newMovies}
-          onSelectMovie={(slug) => navigate(`/player/${slug}`)}
+          onSelectMovie={openMovie}
         />
       )}
 
       {catalogMovies.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
           <h2 className="section-title">
-            <Icon name={icons.library} size={24} color={theme.colors.accent} />
+            <Icon name={icons.library} size={22} color={theme.colors.accent} />
             Kho Phim Tổng Hợp
           </h2>
           <div className="movie-grid">
@@ -172,15 +146,19 @@ export function HomeTab() {
                 key={`cat-${movie.id}`}
                 title={movie.name}
                 thumbUrl={movie.thumb_url}
-                onEnter={() => navigate(`/player/${movie.slug}`)}
+                onEnter={() => openMovie(movie.slug)}
               />
             ))}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: theme.spacing.sm }}>
             {hasMore ? (
-              <ActionButton onClick={handleLoadMore} size="lg">Xem thêm</ActionButton>
+              <ActionButton onClick={handleLoadMore} size="lg" variant="primary">
+                Xem thêm
+              </ActionButton>
             ) : (
-              <span style={{ color: theme.colors.textMuted, fontSize: '15px' }}>Đã hiển thị toàn bộ.</span>
+              <span style={{ color: theme.colors.textMuted, fontSize: '15px' }}>
+                Đã hiển thị toàn bộ.
+              </span>
             )}
           </div>
         </div>

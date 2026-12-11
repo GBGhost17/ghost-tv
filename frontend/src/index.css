@@ -1,19 +1,56 @@
-/* Reset CSS cho TV Application */
+/* Ghost-TV global stylesheet.
+   Colors come from CSS variables injected from styles/theme.ts at startup;
+   the values below are fallbacks for the brief moment before JavaScript runs. */
+
+:root {
+  color-scheme: dark;
+
+  --gt-bg-deep: #070b14;
+  --gt-bg-primary: #0d1524;
+  --gt-bg-secondary: #131e33;
+  --gt-bg-elevated: #1a2842;
+  --gt-bg-hover: #1e2f4d;
+  --gt-bg-hover-light: #273c5e;
+  --gt-accent: #38bdf8;
+  --gt-accent-strong: #7dd3fc;
+  --gt-accent-soft: rgba(56, 189, 248, 0.14);
+  --gt-on-accent: #04121f;
+  --gt-text-primary: #f1f5f9;
+  --gt-text-secondary: #a7b6cc;
+  --gt-text-muted: #8294ae;
+  --gt-text-dim: #5f718c;
+  --gt-border: #1f2d47;
+  --gt-border-light: #31445f;
+  --gt-error: #fb7185;
+  --gt-radius-sm: 10px;
+  --gt-radius-md: 14px;
+  --gt-radius-lg: 18px;
+  --gt-radius-full: 9999px;
+  --gt-shadow-sm: 0 2px 10px rgba(2, 6, 23, 0.28);
+  --gt-shadow-md: 0 10px 26px rgba(2, 6, 23, 0.38);
+  --gt-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --gt-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Reset ── */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body, html {
+html,
+body {
   width: 100vw;
   height: 100vh;
-  background-color: #020617;
-  color: #f8fafc;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--gt-bg-deep);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font);
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -21,33 +58,44 @@ body, html {
   height: 100%;
 }
 
-/* Allow text selection in input fields */
-input, textarea {
+input,
+textarea {
   user-select: text;
   -webkit-user-select: text;
 }
 
-/* ── Page Transitions ── */
+/* Keyboard focus: visible but calm, never a harsh outline. */
+:focus-visible {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+footer a:hover {
+  color: var(--gt-accent);
+}
+
+/* ── Locally bundled icons ── */
+.icon-img svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Page transitions ── */
 @keyframes pageFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pageFadeInFast {
-  from {
-    opacity: 0;
-    transform: translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .page-enter {
@@ -62,7 +110,7 @@ input, textarea {
   height: 100%;
 }
 
-/* ── Icon Spin ── */
+/* ── Icon spin / loading ── */
 @keyframes iconSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -72,51 +120,30 @@ input, textarea {
   animation: iconSpin 1s linear infinite;
 }
 
-/* ── Loading Spinner ── */
 .loading-spinner {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #38bdf8;
+  color: var(--gt-accent);
   font-size: 18px;
   font-weight: 500;
   padding: 16px 0;
 }
 
-/* ── Page Header ── */
-.page-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
+/* ── Page header ── */
 .page-header-icon {
   width: 56px;
   height: 56px;
-  border-radius: 14px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--gt-radius-md);
+  background: var(--gt-accent-soft);
+  border: 1px solid var(--gt-accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.page-header h1 {
-  font-size: 36px;
-  font-weight: 700;
-  color: #f8fafc;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.page-header p {
-  font-size: 15px;
-  color: #64748b;
-  margin: 4px 0 0;
-}
-
-/* ── Search Input ── */
+/* ── Search input (legacy utility classes) ── */
 .search-input-wrapper {
   position: relative;
   width: 100%;
@@ -128,25 +155,23 @@ input, textarea {
   padding: 18px 24px 18px 56px;
   font-size: 20px;
   font-weight: 500;
-  color: #f8fafc;
-  background: #090d16;
-  border: 2px solid #334155;
-  border-radius: 16px;
+  color: var(--gt-text-primary);
+  background: var(--gt-bg-primary);
+  border: 2px solid var(--gt-border-light);
+  border-radius: var(--gt-radius-lg);
   outline: none;
-  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: border-color var(--gt-transition), box-shadow var(--gt-transition);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .search-input::placeholder {
-  color: #475569;
+  color: var(--gt-text-dim);
   font-weight: 400;
 }
 
 .search-input:focus {
-  border-color: #38bdf8;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3),
-              0 0 0 3px rgba(56, 189, 248, 0.15);
+  border-color: var(--gt-accent);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.22), 0 0 0 3px var(--gt-accent-soft);
 }
 
 .search-input-icon {
@@ -162,7 +187,7 @@ input, textarea {
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  background: #1e293b;
+  background: var(--gt-bg-elevated);
   border: none;
   border-radius: 50%;
   width: 36px;
@@ -171,11 +196,11 @@ input, textarea {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color var(--gt-transition), transform var(--gt-transition);
 }
 
 .search-clear-btn:hover {
-  background: #26354d;
+  background: var(--gt-bg-hover-light);
   transform: translateY(-50%) scale(1.08);
 }
 
@@ -184,17 +209,17 @@ input, textarea {
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: #94a3b8;
-  background: #1e293b;
+  color: var(--gt-text-secondary);
+  background: var(--gt-bg-elevated);
+  border: 1px solid var(--gt-border);
   padding: 6px 14px;
-  border-radius: 20px;
-  margin-top: 12px;
+  border-radius: var(--gt-radius-full);
 }
 
-/* ── Custom Scrollbar ── */
+/* ── Scrollbars ── */
 .scrollable-content::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .scrollable-content::-webkit-scrollbar-track {
@@ -202,17 +227,17 @@ input, textarea {
 }
 
 .scrollable-content::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
+  background: var(--gt-border-light);
+  border-radius: var(--gt-radius-full);
 }
 
 .scrollable-content::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--gt-text-dim);
 }
 
 .scrollable-content {
   scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: var(--gt-border-light) transparent;
 }
 
 /* ── Horizontal scroll row ── */
@@ -232,33 +257,34 @@ input, textarea {
   display: none;
 }
 
-/* ── Section title ── */
+/* ── Section titles ── */
 .section-title {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 22px;
   font-weight: 700;
-  color: #f8fafc;
+  letter-spacing: -0.01em;
+  color: var(--gt-text-primary);
   margin: 0;
 }
 
 .section-title-accent {
-  color: #38bdf8;
+  color: var(--gt-accent);
 }
 
-/* ── Action button reset ── */
+/* ── Action button ── */
 .action-button {
   font-family: inherit;
 }
 
-/* ── Movie card image overlay on hover ── */
+/* ── Movie card hover overlay ── */
 .movie-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(2, 6, 23, 0.85) 0%, transparent 50%);
+  background: linear-gradient(to top, rgba(4, 10, 22, 0.88) 0%, transparent 55%);
   opacity: 0;
-  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity var(--gt-transition);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -282,11 +308,11 @@ input, textarea {
   transform: translateY(-50%);
   width: 3px;
   height: 60%;
-  background: #38bdf8;
+  background: var(--gt-accent);
   border-radius: 0 3px 3px 0;
 }
 
-/* ── Empty / Error states ── */
+/* ── Empty / error states ── */
 .state-message {
   display: flex;
   align-items: center;
@@ -296,14 +322,14 @@ input, textarea {
 }
 
 .state-message.error {
-  color: #f87171;
+  color: var(--gt-error);
 }
 
 .state-message.info {
-  color: #94a3b8;
+  color: var(--gt-text-muted);
 }
 
-/* ── Movie Grid Responsive ── */
+/* ── Movie grid ── */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

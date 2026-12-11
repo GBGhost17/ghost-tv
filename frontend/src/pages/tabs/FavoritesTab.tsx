@@ -83,14 +83,14 @@ export function FavoritesTab() {
                 gap: '6px',
                 padding: '6px 14px',
                 borderRadius: theme.radius.full,
-                backgroundColor: 'rgba(244, 63, 94, 0.15)',
-                border: '1px solid rgba(244, 63, 94, 0.35)',
-                color: '#fda4af',
+                backgroundColor: theme.colors.favoriteSoft,
+                border: `1px solid ${theme.colors.favorite}`,
+                color: theme.colors.favoriteText,
                 fontSize: '13px',
                 fontWeight: 700,
               }}
             >
-              <Icon name={icons.heart} size={16} color="#f43f5e" />
+              <Icon name={icons.heart} size={16} color={theme.colors.favorite} />
               {favorites.length} phim đã lưu
             </span>
 
@@ -181,7 +181,7 @@ export function FavoritesTab() {
                   style={{
                     padding: '6px 12px',
                     backgroundColor: theme.colors.error,
-                    color: '#fff',
+                    color: theme.colors.onAccent,
                     border: 'none',
                     borderRadius: theme.radius.sm,
                     fontSize: '12.5px',
@@ -305,15 +305,15 @@ export function FavoritesTab() {
               width: '80px',
               height: '80px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(244, 63, 94, 0.1)',
-              border: '1px solid rgba(244, 63, 94, 0.25)',
+              backgroundColor: theme.colors.favoriteSoft,
+              border: `1px solid ${theme.colors.favorite}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 24px rgba(244, 63, 94, 0.15)',
+              boxShadow: `0 0 24px ${theme.colors.favoriteSoft}`,
             }}
           >
-            <Icon name={icons.heartOutline} size={42} color="#f43f5e" />
+            <Icon name={icons.heartOutline} size={42} color={theme.colors.favorite} />
           </div>
 
           <h2 style={{ fontSize: '24px', fontWeight: 800, color: theme.colors.textPrimary, margin: 0 }}>
@@ -330,7 +330,7 @@ export function FavoritesTab() {
             }}
           >
             Lưu lại những bộ phim bạn yêu thích để dễ dàng theo dõi và xem lại bất cứ lúc nào bằng cách bấm vào nút{' '}
-            <strong style={{ color: '#fda4af' }}>"Yêu thích"</strong> tại trang xem phim.
+            <strong style={{ color: theme.colors.favoriteText }}>"Yêu thích"</strong> tại trang xem phim.
           </p>
 
           <div style={{ marginTop: '12px' }}>

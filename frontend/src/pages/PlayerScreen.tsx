@@ -10,6 +10,7 @@ import { useDraggableScroll } from '../hooks/useDraggableScroll';
 import { saveToHistory, getHistoryItemBySlug } from '../services/history';
 import { Footer } from '../components/Footer';
 import { FavoriteButton } from '../components/ui/FavoriteButton';
+import { PosterImage } from '../components/PosterImage';
 
 function ServerButton({ label, isSelected, onClick, isMobile }: { label: string; isSelected: boolean; onClick: () => void; isMobile?: boolean }) {
   const [isHovered, setIsHovered] = useState(false);
@@ -79,8 +80,8 @@ function MetaBadge({ label, value, color }: { label?: string; value: string; col
     <div style={{
       display: 'inline-flex', alignItems: 'center', gap: '6px',
       padding: '4px 10px', borderRadius: theme.radius.full,
-      backgroundColor: color ? `${color}20` : 'rgba(56, 189, 248, 0.12)',
-      border: `1px solid ${color ? `${color}40` : 'rgba(56, 189, 248, 0.25)'}`,
+      backgroundColor: color ? `${color}20` : theme.colors.accentMuted,
+      border: `1px solid ${color ? `${color}40` : theme.colors.accentSoft}`,
       color: color || theme.colors.accent,
       fontSize: '12px', fontWeight: 600,
     }}>
@@ -191,6 +192,14 @@ export function PlayerScreen() {
     }
   }, [movie, currentEpisode]);
 
+  // Hooks must run unconditionally, even while the detail request is pending.
+  const activeServer = movie?.episodes[selectedServerIndex];
+  const sortedEpisodes = useMemo(() => {
+    if (!activeServer?.items) return [];
+    const items = [...activeServer.items];
+    return sortOrder === 'desc' ? items.reverse() : items;
+  }, [activeServer, sortOrder]);
+
   if (loading) {
     return (
       <div className="page-enter" style={{
@@ -222,15 +231,8 @@ export function PlayerScreen() {
     );
   }
 
-  const activeServer = movie.episodes[selectedServerIndex];
   const safeEpisode = currentEpisode as SafeEpisode | null;
   const videoUrl = safeEpisode?.link_embed || safeEpisode?.embed || safeEpisode?.link_m3u8 || '';
-
-  const sortedEpisodes = useMemo(() => {
-    if (!activeServer?.items) return [];
-    const items = [...activeServer.items];
-    return sortOrder === 'desc' ? items.reverse() : items;
-  }, [activeServer, sortOrder]);
 
   // Extract categories from movie.category object
   const categoriesList: Array<{ groupName: string; items: string[] }> = [];
@@ -310,7 +312,7 @@ export function PlayerScreen() {
             {movie.quality && <MetaBadge value={movie.quality} color={theme.colors.accent} />}
             {movie.language && <MetaBadge value={movie.language} color={theme.colors.success} />}
             {movie.time && <MetaBadge value={movie.time} color={theme.colors.warning} />}
-            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color="#a855f7" />}
+            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={theme.colors.violet} />}
           </div>
         </div>
       )}
@@ -321,7 +323,7 @@ export function PlayerScreen() {
         maxWidth: isMobile ? '100%' : '860px',
         aspectRatio: '16 / 9',
         flexShrink: 0,
-        backgroundColor: '#000',
+        backgroundColor: theme.colors.bgDeep,
         borderRadius: isMobile ? theme.radius.md : theme.radius.xl,
         overflow: 'hidden',
         border: `1px solid ${theme.colors.borderLight}`,
@@ -371,7 +373,7 @@ export function PlayerScreen() {
             {movie.quality && <MetaBadge value={movie.quality} color={theme.colors.accent} />}
             {movie.language && <MetaBadge value={movie.language} color={theme.colors.success} />}
             {movie.time && <MetaBadge value={movie.time} color={theme.colors.warning} />}
-            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color="#a855f7" />}
+            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={theme.colors.violet} />}
           </div>
         </div>
       )}
@@ -503,7 +505,7 @@ export function PlayerScreen() {
           width: '100%',
         }}>
           {/* Poster Image */}
-          <img
+          <PosterImage
             src={movie.thumb_url}
             alt={movie.name}
             style={{
@@ -570,7 +572,7 @@ export function PlayerScreen() {
           <div
             style={{
               fontSize: isMobile ? '13px' : '15px',
-              color: '#cbd5e1',
+              color: theme.colors.textSecondary,
               lineHeight: 1.65,
               backgroundColor: theme.colors.bgSecondary,
               padding: isMobile ? '14px' : '20px',

@@ -6,28 +6,29 @@ import { Icon, icons } from '../../components/Icon';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { theme } from '../../styles/theme';
 
-const GENRE_ICONS: { [slug: string]: string } = {
-  'hanh-dong': 'mdi:sword-cross',
-  'phieu-luu': 'mdi:compass-outline',
-  'hoat-hinh': 'mdi:sparkles',
-  'phim-hai': 'mdi:emoticon-lol-outline',
-  'hinh-su': 'mdi:police-badge-outline',
-  'tai-lieu': 'mdi:video-vintage',
-  'chinh-kich': 'mdi:drama-masks',
-  'gia-dinh': 'mdi:home-heart',
-  'gia-tuong': 'mdi:wand',
-  'lich-su': 'mdi:pillar',
-  'kinh-di': 'mdi:ghost-outline',
-  'phim-nhac': 'mdi:music',
-  'bi-an': 'mdi:incognito',
-  'lang-man': 'mdi:heart-outline',
-  'khoa-hoc-vien-tuong': 'mdi:rocket-launch-outline',
-  'gay-can': 'mdi:lightning-bolt-outline',
-  'chien-tranh': 'mdi:shield-cross',
-  'tam-ly': 'mdi:brain',
-  'tinh-cam': 'mdi:cards-heart',
-  'co-trang': 'mdi:castle',
-  'mien-tay': 'mdi:hat-fedora',
+/** Genre glyphs are mapped to the bundled local icon set (no CDN calls). */
+const GENRE_ICONS: Record<string, string> = {
+  'hanh-dong': icons.fire,
+  'phieu-luu': icons.globe,
+  'hoat-hinh': icons.play,
+  'phim-hai': icons.wave,
+  'hinh-su': icons.film,
+  'tai-lieu': icons.library,
+  'chinh-kich': icons.genres,
+  'gia-dinh': icons.home,
+  'gia-tuong': icons.fire,
+  'lich-su': icons.library,
+  'kinh-di': icons.warning,
+  'phim-nhac': icons.wave,
+  'bi-an': icons.search,
+  'lang-man': icons.heart,
+  'khoa-hoc-vien-tuong': icons.globe,
+  'gay-can': icons.fire,
+  'chien-tranh': icons.fire,
+  'tam-ly': icons.genres,
+  'tinh-cam': icons.heart,
+  'co-trang': icons.library,
+  'mien-tay': icons.globe,
 };
 
 function GenreBox({ genre }: { genre: CategoryItem }) {
@@ -46,11 +47,11 @@ function GenreBox({ genre }: { genre: CategoryItem }) {
       onMouseLeave={() => setIsHovered(false)}
       style={{
         padding: '24px 18px',
-        borderRadius: theme.radius.xl,
-        backgroundColor: isHovered ? theme.colors.bgHover : theme.colors.bgPrimary,
-        border: '2px solid',
+        borderRadius: theme.radius.lg,
+        backgroundColor: isHovered ? theme.colors.bgElevated : theme.colors.bgPrimary,
+        border: '1px solid',
         borderColor: isHovered ? theme.colors.accent : theme.colors.border,
-        color: isHovered ? theme.colors.accent : theme.colors.textPrimary,
+        color: theme.colors.textPrimary,
         cursor: 'pointer',
         display: 'flex',
         flexDirection: 'column',
@@ -58,8 +59,8 @@ function GenreBox({ genre }: { genre: CategoryItem }) {
         justifyContent: 'center',
         gap: '12px',
         transition: `all ${theme.transition.normal}`,
-        transform: isHovered ? 'translateY(-4px) scale(1.02)' : 'translateY(0) scale(1)',
-        boxShadow: isHovered ? theme.shadow.lg : theme.shadow.sm,
+        transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
+        boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
         userSelect: 'none',
         minHeight: '120px',
         boxSizing: 'border-box',
@@ -68,8 +69,9 @@ function GenreBox({ genre }: { genre: CategoryItem }) {
       <div style={{
         width: '48px',
         height: '48px',
-        borderRadius: '14px',
-        backgroundColor: isHovered ? `${theme.colors.accent}25` : theme.colors.bgSecondary,
+        borderRadius: theme.radius.md,
+        backgroundColor: isHovered ? theme.colors.accentSoft : theme.colors.bgSecondary,
+        border: `1px solid ${isHovered ? theme.colors.accentSoft : theme.colors.border}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -77,7 +79,7 @@ function GenreBox({ genre }: { genre: CategoryItem }) {
       }}>
         <Icon
           name={iconName}
-          size={28}
+          size={26}
           color={isHovered ? theme.colors.accent : theme.colors.textSecondary}
         />
       </div>
@@ -95,7 +97,7 @@ export function GenresTab() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '28px',
+        gap: theme.spacing.md,
         width: '100%',
         boxSizing: 'border-box',
       }}
@@ -106,7 +108,6 @@ export function GenresTab() {
         subtitle="Khám phá kho phim đa dạng với nhiều thể loại khác nhau"
       />
 
-      {/* Grid of Genre Boxes ONLY */}
       <div
         style={{
           display: 'grid',

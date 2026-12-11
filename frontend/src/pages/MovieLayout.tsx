@@ -106,7 +106,7 @@ export function MovieLayout() {
                     width: '28px',
                     height: '28px',
                     objectFit: 'contain',
-                    filter: 'drop-shadow(0 2px 8px rgba(56, 189, 248, 0.3))',
+                    filter: `drop-shadow(0 2px 8px ${theme.colors.accentSoft})`,
                   }}
                 />
               </div>

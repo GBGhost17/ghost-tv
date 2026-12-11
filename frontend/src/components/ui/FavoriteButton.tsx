@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, type CSSProperties, type MouseEvent } from 'react';
 import type { MovieItem, MovieDetailData } from '../../services/api';
 import { useFavorites, type FavoriteMovieItem } from '../../services/favorites';
 import { Icon, icons } from '../Icon';
@@ -10,7 +10,7 @@ interface FavoriteButtonProps {
   size?: 'sm' | 'md' | 'lg';
   showLabel?: boolean;
   onToggle?: (isFavorited: boolean) => void;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   className?: string;
 }
 
@@ -29,7 +29,7 @@ export function FavoriteButton({
 
   const favorited = isFav(movie.slug) || (movie.id ? isFav(movie.id) : false);
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e: MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
 
@@ -48,8 +48,17 @@ export function FavoriteButton({
   };
   const fontSize = size === 'sm' ? '12.5px' : size === 'lg' ? '15px' : '13.5px';
 
-  // Heart color: lively rose-red when favorited, subtle/theme color when not
-  const heartColor = favorited ? '#f43f5e' : isHovered ? '#f43f5e' : theme.colors.textSecondary;
+  const heartColor = favorited || isHovered ? theme.colors.favorite : theme.colors.textSecondary;
+  const background = favorited
+    ? theme.colors.favoriteSoft
+    : isHovered
+      ? theme.colors.bgHoverLight
+      : theme.colors.bgElevated;
+  const borderColor = favorited
+    ? theme.colors.favorite
+    : isHovered
+      ? theme.colors.favoriteSoft
+      : theme.colors.borderLight;
 
   if (variant === 'icon') {
     return (
@@ -66,19 +75,15 @@ export function FavoriteButton({
           alignItems: 'center',
           justifyContent: 'center',
           padding: paddingMap[size],
-          backgroundColor: favorited
-            ? 'rgba(244, 63, 94, 0.16)'
-            : isHovered
-            ? theme.colors.bgHoverLight
-            : theme.colors.bgElevated,
+          backgroundColor: background,
           border: '1px solid',
-          borderColor: favorited ? 'rgba(244, 63, 94, 0.4)' : isHovered ? '#f43f5e' : theme.colors.borderLight,
+          borderColor,
           borderRadius: theme.radius.full,
           cursor: 'pointer',
           outline: 'none',
           transition: `all ${theme.transition.fast}`,
           transform: isAnimating ? 'scale(1.2)' : isHovered ? 'scale(1.08)' : 'scale(1)',
-          boxShadow: favorited ? '0 0 12px rgba(244, 63, 94, 0.3)' : isHovered ? theme.shadow.sm : 'none',
+          boxShadow: favorited ? `0 0 12px ${theme.colors.favoriteSoft}` : theme.shadow.sm,
           ...style,
         }}
       >
@@ -105,27 +110,18 @@ export function FavoriteButton({
         alignItems: 'center',
         gap: '8px',
         padding: paddingMap[size],
-        backgroundColor: favorited
-          ? 'rgba(244, 63, 94, 0.16)'
-          : isHovered
-          ? theme.colors.bgHoverLight
-          : theme.colors.bgElevated,
+        backgroundColor: background,
         border: '1px solid',
-        borderColor: favorited
-          ? 'rgba(244, 63, 94, 0.45)'
-          : isHovered
-          ? 'rgba(244, 63, 94, 0.5)'
-          : theme.colors.borderLight,
+        borderColor,
         borderRadius: theme.radius.sm,
-        color: favorited ? '#fda4af' : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+        color: favorited ? theme.colors.favoriteText : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
         cursor: 'pointer',
         fontWeight: 600,
         fontSize,
-        fontFamily: 'inherit',
         outline: 'none',
         transition: `all ${theme.transition.normal}`,
         transform: isAnimating ? 'scale(1.05)' : isHovered ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: favorited ? '0 0 14px rgba(244, 63, 94, 0.25)' : isHovered ? theme.shadow.sm : 'none',
+        boxShadow: favorited ? `0 0 14px ${theme.colors.favoriteSoft}` : theme.shadow.sm,
         ...style,
       }}
     >

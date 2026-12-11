@@ -35,7 +35,7 @@ function MenuItem({ label, iconName, path, onSelect }: MenuItemProps) {
       style={{
         padding: '11px 12px',
         backgroundColor: isActive
-          ? theme.colors.bgElevated
+          ? theme.colors.accentSoft
           : isHovered ? theme.colors.bgHover : 'transparent',
         color: isActive ? theme.colors.accent : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
         borderRadius: theme.radius.md,
@@ -63,7 +63,7 @@ function MenuItem({ label, iconName, path, onSelect }: MenuItemProps) {
 
 const menuItems = [
   { label: 'Trang chủ', iconName: icons.home, path: '/movies' },
-  { label: 'Yêu thích', iconName: icons.heart, path: '/movies/favorites' },
+  { label: 'Yêu thích', iconName: icons.heartOutline, path: '/movies/favorites' },
   { label: 'Thể loại', iconName: icons.genres, path: '/movies/genres' },
   { label: 'Phim Lẻ', iconName: icons.movie, path: '/movies/single' },
   { label: 'Phim Bộ', iconName: icons.series, path: '/movies/series' },
@@ -86,7 +86,7 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(2, 6, 23, 0.75)',
+            backgroundColor: 'rgba(7, 11, 20, 0.78)',
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
             zIndex: 90,

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { searchMovies } from '../services/api';
 import type { MovieItem } from '../services/api';
 import { Icon, icons } from './Icon';
+import { PosterImage } from './PosterImage';
 import { theme } from '../styles/theme';
 
 export function HeaderSearchBar() {
@@ -234,7 +235,7 @@ export function HeaderSearchBar() {
                     e.currentTarget.style.backgroundColor = 'transparent';
                   }}
                 >
-                  <img
+                  <PosterImage
                     src={movie.thumb_url}
                     alt={movie.name}
                     style={{

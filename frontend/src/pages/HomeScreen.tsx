@@ -63,7 +63,7 @@ function HomeMenuCard({ title, subtitle, iconName, path, badge, accentColor }: H
         {badge && (
           <span style={{
             backgroundColor: theme.colors.warning,
-            color: theme.colors.bgDeep,
+            color: theme.colors.onAccent,
             padding: '4px 12px',
             borderRadius: theme.radius.full,
             fontSize: '11px',
@@ -89,7 +89,7 @@ export function HomeScreen() {
     <div className="page-enter scrollable-content" style={{
       width: '100vw', minHeight: '100vh',
       backgroundColor: theme.colors.bgDeep,
-      backgroundImage: 'radial-gradient(ellipse at 15% 25%, rgba(30, 41, 59, 0.5) 0%, rgba(2, 6, 23, 1) 70%)',
+      backgroundImage: `radial-gradient(ellipse at 15% 20%, ${theme.colors.bgElevated} 0%, ${theme.colors.bgDeep} 65%)`,
       display: 'flex', flexDirection: 'column',
       boxSizing: 'border-box', overflowY: 'auto',
     }}>
@@ -113,7 +113,7 @@ export function HomeScreen() {
               objectFit: 'contain', 
               marginBottom: '24px',
               display: 'block',
-              filter: 'drop-shadow(0 8px 16px rgba(56, 189, 248, 0.2))'
+              filter: `drop-shadow(0 8px 16px ${theme.colors.accentSoft})`
             }} 
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginBottom: '12px' }}>

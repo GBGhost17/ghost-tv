@@ -37,7 +37,7 @@ export function Footer() {
                   height: '42px', 
                   objectFit: 'contain', 
                   display: 'block',
-                  filter: 'drop-shadow(0 8px 16px rgba(56, 189, 248, 0.2))'
+                  filter: `drop-shadow(0 8px 16px ${theme.colors.accentSoft})`
                 }} 
               />
               <span style={{ fontSize: '20px', fontWeight: 800, color: theme.colors.textPrimary, letterSpacing: '0.5px' }}>
