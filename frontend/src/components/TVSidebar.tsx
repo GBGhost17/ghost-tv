@@ -35,9 +35,9 @@ function MenuItem({ label, iconName, path, onSelect }: MenuItemProps) {
       style={{
         padding: '11px 12px',
         backgroundColor: isActive
-          ? theme.colors.accentSoft
-          : isHovered ? theme.colors.bgHover : 'transparent',
-        color: isActive ? theme.colors.accent : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+          ? 'var(--gt-accent-soft)'
+          : isHovered ? 'var(--gt-bg-hover)' : 'transparent',
+        color: isActive ? 'var(--gt-accent)' : isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
         borderRadius: theme.radius.md,
         cursor: 'pointer',
         display: 'flex',
@@ -54,7 +54,7 @@ function MenuItem({ label, iconName, path, onSelect }: MenuItemProps) {
       <Icon
         name={iconName}
         size={20}
-        color={isActive ? theme.colors.accent : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary}
+        color={isActive ? 'var(--gt-accent)' : isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)'}
       />
       <span style={{ whiteSpace: 'nowrap' }}>{label}</span>
     </div>
@@ -86,7 +86,7 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: theme.colors.overlay,
+            backgroundColor: 'var(--gt-overlay)',
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
             zIndex: 90,
@@ -103,8 +103,8 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
           width: theme.sidebar.width,
           height: '100dvh',
           maxHeight: '100vh',
-          backgroundColor: theme.colors.bgPrimary,
-          borderRight: `1px solid ${theme.colors.border}`,
+          backgroundColor: 'var(--gt-bg-primary)',
+          borderRight: `1px solid ${'var(--gt-border)'}`,
           padding: '24px 10px calc(24px + env(safe-area-inset-bottom, 20px)) 10px',
           display: 'flex',
           flexDirection: 'column',
@@ -139,7 +139,7 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
                 display: 'block'
               }} 
             />
-            <span style={{ fontSize: '22px', fontWeight: 800, color: theme.colors.textPrimary, letterSpacing: '0.5px' }}>
+            <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--gt-text-primary)', letterSpacing: '0.5px' }}>
               GHOST TV
             </span>
           </div>
@@ -158,10 +158,10 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: theme.colors.textSecondary,
+                color: 'var(--gt-text-secondary)',
               }}
             >
-              <Icon name={icons.close} size={22} color={theme.colors.textSecondary} />
+              <Icon name={icons.close} size={22} color={'var(--gt-text-secondary)'} />
             </button>
           )}
         </div>
@@ -186,7 +186,7 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
         <div style={{
           marginTop: 'auto',
           paddingTop: '12px',
-          borderTop: `1px solid ${theme.colors.border}`,
+          borderTop: `1px solid ${'var(--gt-border)'}`,
           flexShrink: 0,
         }}>
           <MenuItem label="Quay lại" iconName={icons.back} path="/" onSelect={isMobile ? onClose : undefined} />

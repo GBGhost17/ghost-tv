@@ -7,7 +7,6 @@ import { icons } from '../../components/Icon';
 import { PageHeader } from '../../components/PageHeader';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { ActionButton } from '../../components/ui/ActionButton';
-import { theme } from '../../styles/theme';
 
 let globalSingleCache: { items: MovieItem[]; page: number; year: string } | null = null;
 export function clearSingleCache() { globalSingleCache = null; }
@@ -113,7 +112,7 @@ export function SingleMoviesTab() {
             Xem thêm
           </ActionButton>
         ) : movies.length > 0 ? (
-          <span style={{ color: theme.colors.textMuted, fontSize: '15px' }}>Đã hiển thị toàn bộ phim.</span>
+          <span style={{ color: 'var(--gt-text-muted)', fontSize: '15px' }}>Đã hiển thị toàn bộ phim.</span>
         ) : null}
       </div>
     </div>

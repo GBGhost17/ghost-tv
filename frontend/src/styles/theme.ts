@@ -1,10 +1,10 @@
 /**
  * Ghost-TV design tokens.
  *
- * Two palettes share the same token keys, so every component keeps using
- * `theme.colors.*` while the active palette is swapped at runtime. The same
- * values are mirrored into CSS custom properties, keeping inline styles and
- * stylesheets in sync in both dark and light mode.
+ * Two palettes share the same token keys. Components consume colors through
+ * CSS custom properties (`var(--gt-*)`), so switching the active palette on
+ * `:root` updates every element instantly without re-rendering or remounting
+ * any React tree. The palette object here is the source for those properties.
  */
 
 export type ThemeMode = 'dark' | 'light';
@@ -165,6 +165,7 @@ export function applyThemeVariables(target?: HTMLElement): void {
     '--gt-accent-strong': colors.accentStrong,
     '--gt-accent-soft': colors.accentSoft,
     '--gt-accent-hover': colors.accentHover,
+    '--gt-accent-muted': colors.accentMuted,
     '--gt-on-accent': colors.onAccent,
     '--gt-text-primary': colors.textPrimary,
     '--gt-text-secondary': colors.textSecondary,
@@ -175,6 +176,14 @@ export function applyThemeVariables(target?: HTMLElement): void {
     '--gt-border': colors.border,
     '--gt-border-light': colors.borderLight,
     '--gt-error': colors.error,
+    '--gt-error-soft': colors.errorSoft,
+    '--gt-warning': colors.warning,
+    '--gt-success': colors.success,
+    '--gt-favorite': colors.favorite,
+    '--gt-favorite-soft': colors.favoriteSoft,
+    '--gt-favorite-text': colors.favoriteText,
+    '--gt-violet': colors.violet,
+    '--gt-violet-soft': colors.violetSoft,
     '--gt-radius-sm': theme.radius.sm,
     '--gt-radius-md': theme.radius.md,
     '--gt-radius-lg': theme.radius.lg,

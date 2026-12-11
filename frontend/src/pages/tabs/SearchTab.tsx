@@ -6,7 +6,6 @@ import { MovieCard } from '../../components/MovieCard';
 import { Icon, icons } from '../../components/Icon';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
-import { theme } from '../../styles/theme';
 
 export function SearchTab() {
   const [searchParams] = useSearchParams();
@@ -61,7 +60,7 @@ export function SearchTab() {
       {queryParam && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span className="search-result-badge">
-            <Icon name={icons.film} size={16} color={theme.colors.accent} />
+            <Icon name={icons.film} size={16} color={'var(--gt-accent)'} />
             {results.length} kết quả cho "{queryParam}"
           </span>
         </div>
@@ -72,14 +71,14 @@ export function SearchTab() {
 
         {!loading && results.length === 0 && queryParam && (
           <div className="state-message error">
-            <Icon name={icons.warning} size={20} color={theme.colors.error} />
+            <Icon name={icons.warning} size={20} color={'var(--gt-error)'} />
             Không tìm thấy kết quả phù hợp với từ khóa "{queryParam}".
           </div>
         )}
 
         {!loading && !queryParam && (
           <div className="state-message info">
-            <Icon name={icons.search} size={20} color={theme.colors.textMuted} />
+            <Icon name={icons.search} size={20} color={'var(--gt-text-muted)'} />
             Vui lòng nhập tên phim vào thanh tìm kiếm ở phía trên header để bắt đầu.
           </div>
         )}

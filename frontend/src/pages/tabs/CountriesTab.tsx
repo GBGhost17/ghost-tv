@@ -24,10 +24,10 @@ function CountryBox({ country }: { country: CategoryItem }) {
       style={{
         padding: '24px 18px',
         borderRadius: theme.radius.lg,
-        backgroundColor: isHovered ? theme.colors.bgElevated : theme.colors.bgPrimary,
+        backgroundColor: isHovered ? 'var(--gt-bg-elevated)' : 'var(--gt-bg-primary)',
         border: '1px solid',
-        borderColor: isHovered ? theme.colors.accent : theme.colors.border,
-        color: theme.colors.textPrimary,
+        borderColor: isHovered ? 'var(--gt-accent)' : 'var(--gt-border)',
+        color: 'var(--gt-text-primary)',
         cursor: 'pointer',
         display: 'flex',
         flexDirection: 'column',
@@ -46,8 +46,8 @@ function CountryBox({ country }: { country: CategoryItem }) {
         width: '48px',
         height: '48px',
         borderRadius: theme.radius.full,
-        backgroundColor: isHovered ? theme.colors.accentSoft : theme.colors.bgSecondary,
-        border: `1px solid ${isHovered ? theme.colors.accentSoft : theme.colors.border}`,
+        backgroundColor: isHovered ? 'var(--gt-accent-soft)' : 'var(--gt-bg-secondary)',
+        border: `1px solid ${isHovered ? 'var(--gt-accent-soft)' : 'var(--gt-border)'}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -56,7 +56,7 @@ function CountryBox({ country }: { country: CategoryItem }) {
         <Icon
           name={iconName}
           size={26}
-          color={isHovered ? theme.colors.accent : theme.colors.textSecondary}
+          color={isHovered ? 'var(--gt-accent)' : 'var(--gt-text-secondary)'}
         />
       </div>
       <span style={{ fontSize: '15px', fontWeight: 700, textAlign: 'center' }}>

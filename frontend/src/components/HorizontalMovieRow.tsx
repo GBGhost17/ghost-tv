@@ -3,7 +3,6 @@ import { Icon } from './Icon';
 import { MovieCard } from './MovieCard';
 import type { MovieItem } from '../services/api';
 import { useDraggableScroll } from '../hooks/useDraggableScroll';
-import { theme } from '../styles/theme';
 
 interface HorizontalMovieRowProps {
   title: string;
@@ -20,7 +19,7 @@ export function HorizontalMovieRow({ title, iconName, movies, onSelectMovie, sty
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', ...style }}>
       <h2 className="section-title">
-        {iconName && <Icon name={iconName} size={22} color={theme.colors.accent} />}
+        {iconName && <Icon name={iconName} size={22} color={'var(--gt-accent)'} />}
         {title}
       </h2>
       <div ref={scrollRef} className="horizontal-scroll">

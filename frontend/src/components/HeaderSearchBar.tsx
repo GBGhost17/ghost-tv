@@ -95,12 +95,12 @@ export function HeaderSearchBar() {
         style={{
           display: 'flex',
           alignItems: 'center',
-          backgroundColor: isFocused ? theme.colors.bgElevated : theme.colors.bgSecondary,
+          backgroundColor: isFocused ? 'var(--gt-bg-elevated)' : 'var(--gt-bg-secondary)',
           border: '1px solid',
-          borderColor: isFocused ? theme.colors.accent : theme.colors.borderLight,
+          borderColor: isFocused ? 'var(--gt-accent)' : 'var(--gt-border-light)',
           borderRadius: theme.radius.full,
           padding: '4px 14px',
-          boxShadow: isFocused ? `0 0 0 3px ${theme.colors.accentSoft}` : 'none',
+          boxShadow: isFocused ? `0 0 0 3px ${'var(--gt-accent-soft)'}` : 'none',
           transition: `all ${theme.transition.normal}`,
           width: '100%',
           boxSizing: 'border-box',
@@ -116,11 +116,11 @@ export function HeaderSearchBar() {
             display: 'flex',
             alignItems: 'center',
             cursor: 'pointer',
-            color: isFocused ? theme.colors.accent : theme.colors.textMuted,
+            color: isFocused ? 'var(--gt-accent)' : 'var(--gt-text-muted)',
             marginRight: '8px',
           }}
         >
-          <Icon name={icons.search} size={18} color={isFocused ? theme.colors.accent : theme.colors.textMuted} />
+          <Icon name={icons.search} size={18} color={isFocused ? 'var(--gt-accent)' : 'var(--gt-text-muted)'} />
         </button>
 
         <input
@@ -138,7 +138,7 @@ export function HeaderSearchBar() {
             background: 'transparent',
             border: 'none',
             outline: 'none',
-            color: theme.colors.textPrimary,
+            color: 'var(--gt-text-primary)',
             fontSize: '13.5px',
             fontFamily: 'inherit',
             fontWeight: 500,
@@ -161,10 +161,10 @@ export function HeaderSearchBar() {
               display: 'flex',
               alignItems: 'center',
               cursor: 'pointer',
-              color: theme.colors.textMuted,
+              color: 'var(--gt-text-muted)',
             }}
           >
-            <Icon name={icons.clear} size={16} color={theme.colors.textMuted} />
+            <Icon name={icons.clear} size={16} color={'var(--gt-text-muted)'} />
           </button>
         )}
       </form>
@@ -177,8 +177,8 @@ export function HeaderSearchBar() {
             top: 'calc(100% + 8px)',
             left: 0,
             right: 0,
-            backgroundColor: theme.colors.bgElevated,
-            border: `1px solid ${theme.colors.borderLight}`,
+            backgroundColor: 'var(--gt-bg-elevated)',
+            border: `1px solid ${'var(--gt-border-light)'}`,
             borderRadius: theme.radius.lg,
             boxShadow: theme.shadow.lg,
             zIndex: 1000,
@@ -193,7 +193,7 @@ export function HeaderSearchBar() {
               style={{
                 padding: '16px',
                 textAlign: 'center',
-                color: theme.colors.textMuted,
+                color: 'var(--gt-text-muted)',
                 fontSize: '13px',
               }}
             >
@@ -206,11 +206,11 @@ export function HeaderSearchBar() {
                   padding: '8px 14px',
                   fontSize: '11px',
                   fontWeight: 700,
-                  color: theme.colors.textMuted,
+                  color: 'var(--gt-text-muted)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.5px',
-                  borderBottom: `1px solid ${theme.colors.border}`,
-                  backgroundColor: theme.colors.bgPrimary,
+                  borderBottom: `1px solid ${'var(--gt-border)'}`,
+                  backgroundColor: 'var(--gt-bg-primary)',
                 }}
               >
                 Gợi ý cho "{query}"
@@ -225,11 +225,11 @@ export function HeaderSearchBar() {
                     gap: '12px',
                     padding: '10px 14px',
                     cursor: 'pointer',
-                    borderBottom: `1px solid ${theme.colors.border}`,
+                    borderBottom: `1px solid ${'var(--gt-border)'}`,
                     transition: `background-color ${theme.transition.fast}`,
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = theme.colors.bgHover;
+                    e.currentTarget.style.backgroundColor = 'var(--gt-bg-hover)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'transparent';
@@ -251,7 +251,7 @@ export function HeaderSearchBar() {
                       style={{
                         fontSize: '13.5px',
                         fontWeight: 600,
-                        color: theme.colors.textPrimary,
+                        color: 'var(--gt-text-primary)',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -263,7 +263,7 @@ export function HeaderSearchBar() {
                       <div
                         style={{
                           fontSize: '11.5px',
-                          color: theme.colors.accent,
+                          color: 'var(--gt-accent)',
                           marginTop: '2px',
                         }}
                       >
@@ -280,16 +280,16 @@ export function HeaderSearchBar() {
                   textAlign: 'center',
                   fontSize: '12.5px',
                   fontWeight: 600,
-                  color: theme.colors.accent,
+                  color: 'var(--gt-accent)',
                   cursor: 'pointer',
-                  backgroundColor: theme.colors.bgPrimary,
+                  backgroundColor: 'var(--gt-bg-primary)',
                   transition: `background-color ${theme.transition.fast}`,
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = theme.colors.bgHover;
+                  e.currentTarget.style.backgroundColor = 'var(--gt-bg-hover)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = theme.colors.bgPrimary;
+                  e.currentTarget.style.backgroundColor = 'var(--gt-bg-primary)';
                 }}
               >
                 Xem tất cả kết quả cho "{query}" →
@@ -300,7 +300,7 @@ export function HeaderSearchBar() {
               style={{
                 padding: '16px',
                 textAlign: 'center',
-                color: theme.colors.textMuted,
+                color: 'var(--gt-text-muted)',
                 fontSize: '13px',
               }}
             >

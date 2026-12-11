@@ -62,7 +62,7 @@ export function MovieLayout() {
     <div className="page-enter" style={{
       width: '100vw',
       height: '100vh',
-      backgroundColor: theme.colors.bgDeep,
+      backgroundColor: 'var(--gt-bg-deep)',
       display: 'flex',
       flexDirection: 'column',
       overflow: 'hidden',
@@ -102,8 +102,8 @@ export function MovieLayout() {
           <header style={{
             width: '100%',
             minHeight: '60px',
-            backgroundColor: theme.colors.bgPrimary,
-            borderBottom: `1px solid ${theme.colors.border}`,
+            backgroundColor: 'var(--gt-bg-primary)',
+            borderBottom: `1px solid ${'var(--gt-border)'}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: isMobile ? 'space-between' : 'center',
@@ -130,11 +130,11 @@ export function MovieLayout() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: theme.colors.accent,
+                  color: 'var(--gt-accent)',
                   flexShrink: 0,
                 }}
               >
-                <Icon name={icons.menu} size={24} color={theme.colors.accent} />
+                <Icon name={icons.menu} size={24} color={'var(--gt-accent)'} />
               </button>
             )}
 
@@ -153,7 +153,7 @@ export function MovieLayout() {
                     width: '28px',
                     height: '28px',
                     objectFit: 'contain',
-                    filter: `drop-shadow(0 2px 8px ${theme.colors.accentSoft})`,
+                    filter: `drop-shadow(0 2px 8px ${'var(--gt-accent-soft)'})`,
                   }}
                 />
               )}
@@ -182,17 +182,17 @@ export function MovieLayout() {
                 gap: '8px',
                 padding: '8px 14px',
                 borderRadius: theme.radius.full,
-                backgroundColor: theme.colors.bgElevated,
-                border: `1px solid ${theme.colors.borderLight}`,
+                backgroundColor: 'var(--gt-bg-elevated)',
+                border: `1px solid ${'var(--gt-border-light)'}`,
                 boxShadow: theme.shadow.md,
-                color: theme.colors.accent,
+                color: 'var(--gt-accent)',
                 fontSize: '13px',
                 fontWeight: 600,
               }}>
                 <Icon
                   name={icons.loading}
                   size={16}
-                  color={theme.colors.accent}
+                  color={'var(--gt-accent)'}
                   spin={isRefreshing || pullDistance >= 64}
                 />
                 {isRefreshing

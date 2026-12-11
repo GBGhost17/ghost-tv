@@ -26,10 +26,10 @@ function HomeMenuCard({ title, subtitle, iconName, path, badge, accentColor }: H
       style={{
         width: '360px',
         height: '220px',
-        backgroundColor: theme.colors.bgPrimary,
+        backgroundColor: 'var(--gt-bg-primary)',
         borderRadius: theme.radius.xl,
         border: '1px solid',
-        borderColor: isHovered ? theme.colors.accent : theme.colors.border,
+        borderColor: isHovered ? 'var(--gt-accent)' : 'var(--gt-border)',
         padding: '28px',
         display: 'flex',
         flexDirection: 'column',
@@ -63,8 +63,8 @@ function HomeMenuCard({ title, subtitle, iconName, path, badge, accentColor }: H
         </div>
         {badge && (
           <span style={{
-            backgroundColor: theme.colors.warning,
-            color: theme.colors.onAccent,
+            backgroundColor: 'var(--gt-warning)',
+            color: 'var(--gt-on-accent)',
             padding: '4px 12px',
             borderRadius: theme.radius.full,
             fontSize: '11px',
@@ -78,8 +78,8 @@ function HomeMenuCard({ title, subtitle, iconName, path, badge, accentColor }: H
       </div>
 
       <div style={{ position: 'relative' }}>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, color: theme.colors.textPrimary, margin: 0 }}>{title}</h2>
-        <p style={{ fontSize: '14px', color: theme.colors.textSecondary, margin: '6px 0 0', lineHeight: 1.5 }}>{subtitle}</p>
+        <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--gt-text-primary)', margin: 0 }}>{title}</h2>
+        <p style={{ fontSize: '14px', color: 'var(--gt-text-secondary)', margin: '6px 0 0', lineHeight: 1.5 }}>{subtitle}</p>
       </div>
     </div>
   );
@@ -89,8 +89,8 @@ export function HomeScreen() {
   return (
     <div className="page-enter scrollable-content" style={{
       width: '100vw', minHeight: '100vh',
-      backgroundColor: theme.colors.bgDeep,
-      backgroundImage: `radial-gradient(ellipse at 15% 20%, ${theme.colors.bgElevated} 0%, ${theme.colors.bgDeep} 65%)`,
+      backgroundColor: 'var(--gt-bg-deep)',
+      backgroundImage: `radial-gradient(ellipse at 15% 20%, ${'var(--gt-bg-elevated)'} 0%, ${'var(--gt-bg-deep)'} 65%)`,
       display: 'flex', flexDirection: 'column',
       boxSizing: 'border-box', overflowY: 'auto', position: 'relative',
     }}>
@@ -118,19 +118,19 @@ export function HomeScreen() {
               objectFit: 'contain', 
               marginBottom: '24px',
               display: 'block',
-              filter: `drop-shadow(0 8px 16px ${theme.colors.accentSoft})`
+              filter: `drop-shadow(0 8px 16px ${'var(--gt-accent-soft)'})`
             }} 
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginBottom: '12px' }}>
-            <Icon name={icons.wave} size={40} color={theme.colors.accent} />
+            <Icon name={icons.wave} size={40} color={'var(--gt-accent)'} />
             <h1 style={{
-              fontSize: '44px', fontWeight: 800, color: theme.colors.textPrimary,
+              fontSize: '44px', fontWeight: 800, color: 'var(--gt-text-primary)',
               margin: 0, letterSpacing: '-0.02em',
             }}>
               Chào mừng đến Ghost TV
             </h1>
           </div>
-          <p style={{ fontSize: '18px', color: theme.colors.textSecondary, margin: 0 }}>
+          <p style={{ fontSize: '18px', color: 'var(--gt-text-secondary)', margin: 0 }}>
             Hệ sinh thái giải trí đa nền tảng — chọn ứng dụng để bắt đầu.
           </p>
         </div>
@@ -141,7 +141,7 @@ export function HomeScreen() {
             subtitle="Kho phim tổng hợp, thể loại, quốc gia & phát video trực tuyến"
             iconName={icons.film}
             path="/movies"
-            accentColor={theme.colors.accent}
+            accentColor={'var(--gt-accent)'}
           />
           <HomeMenuCard
             title="Cài Đặt Hệ Thống"
@@ -149,7 +149,7 @@ export function HomeScreen() {
             iconName={icons.settings}
             path="/"
             badge="Sắp ra mắt"
-            accentColor={theme.colors.warning}
+            accentColor={'var(--gt-warning)'}
           />
         </div>
       </div>

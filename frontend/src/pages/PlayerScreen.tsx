@@ -24,10 +24,10 @@ function ServerButton({ label, isSelected, onClick, isMobile }: { label: string;
       onMouseLeave={() => setIsHovered(false)}
       style={{
         padding: isMobile ? '8px 14px' : '10px 20px',
-        backgroundColor: isSelected ? theme.colors.accent : isHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
-        color: isSelected ? theme.colors.onAccent : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+        backgroundColor: isSelected ? 'var(--gt-accent)' : isHovered ? 'var(--gt-bg-hover-light)' : 'var(--gt-bg-elevated)',
+        color: isSelected ? 'var(--gt-on-accent)' : isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
         border: '1px solid',
-        borderColor: isSelected || isHovered ? theme.colors.accent : theme.colors.borderLight,
+        borderColor: isSelected || isHovered ? 'var(--gt-accent)' : 'var(--gt-border-light)',
         borderRadius: theme.radius.sm,
         cursor: 'pointer',
         fontWeight: 600,
@@ -56,14 +56,14 @@ function EpisodeButton({ episode, isSelected, onSelect, isMobile }: { episode: E
         minWidth: isMobile ? '64px' : '85px',
         height: isMobile ? '36px' : '42px',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        backgroundColor: isSelected ? theme.colors.accent : isHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
-        color: isSelected ? theme.colors.onAccent : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+        backgroundColor: isSelected ? 'var(--gt-accent)' : isHovered ? 'var(--gt-bg-hover-light)' : 'var(--gt-bg-elevated)',
+        color: isSelected ? 'var(--gt-on-accent)' : isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
         borderRadius: theme.radius.sm,
         cursor: 'pointer',
         fontWeight: 600,
         fontSize: isMobile ? '13px' : '14px',
         border: '1px solid',
-        borderColor: isHovered && !isSelected ? theme.colors.accent : theme.colors.borderLight,
+        borderColor: isHovered && !isSelected ? 'var(--gt-accent)' : 'var(--gt-border-light)',
         transition: `all ${theme.transition.normal}`,
         transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
         boxShadow: isHovered ? theme.shadow.sm : 'none',
@@ -81,9 +81,9 @@ function MetaBadge({ label, value, color }: { label?: string; value: string; col
     <div style={{
       display: 'inline-flex', alignItems: 'center', gap: '6px',
       padding: '4px 10px', borderRadius: theme.radius.full,
-      backgroundColor: color ? `${color}20` : theme.colors.accentMuted,
-      border: `1px solid ${color ? `${color}40` : theme.colors.accentSoft}`,
-      color: color || theme.colors.accent,
+      backgroundColor: color ? `${color}20` : 'var(--gt-accent-muted)',
+      border: `1px solid ${color ? `${color}40` : 'var(--gt-accent-soft)'}`,
+      color: color || 'var(--gt-accent)',
       fontSize: '12px', fontWeight: 600,
     }}>
       {label && <span style={{ opacity: 0.8 }}>{label}:</span>}
@@ -204,7 +204,7 @@ export function PlayerScreen() {
   if (loading) {
     return (
       <div className="page-enter" style={{
-        width: '100vw', height: '100vh', backgroundColor: theme.colors.bgDeep,
+        width: '100vw', height: '100vh', backgroundColor: 'var(--gt-bg-deep)',
         display: 'flex', justifyContent: 'center', alignItems: 'center',
       }}>
         <LoadingSpinner text="Đang đồng bộ luồng phát..." size={32} />
@@ -215,16 +215,16 @@ export function PlayerScreen() {
   if (errorMsg || !movie) {
     return (
       <div className="page-enter" style={{
-        width: '100vw', height: '100vh', backgroundColor: theme.colors.bgDeep,
+        width: '100vw', height: '100vh', backgroundColor: 'var(--gt-bg-deep)',
         display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '20px',
       }}>
         <div className="state-message error">
-          <Icon name={icons.warning} size={24} color={theme.colors.error} />
+          <Icon name={icons.warning} size={24} color={'var(--gt-error)'} />
           {errorMsg}
         </div>
         <ActionButton
           onClick={handleGoBack}
-          icon={<Icon name={icons.back} size={18} color={theme.colors.accent} />}
+          icon={<Icon name={icons.back} size={18} color={'var(--gt-accent)'} />}
         >
           Trở về
         </ActionButton>
@@ -251,7 +251,7 @@ export function PlayerScreen() {
   return (
     <div className="page-enter scrollable-content" style={{
       width: '100vw', minHeight: '100vh',
-      backgroundColor: theme.colors.bgDeep,
+      backgroundColor: 'var(--gt-bg-deep)',
       display: 'flex', flexDirection: 'column',
       boxSizing: 'border-box', overflowY: 'auto',
       padding: isMobile ? '14px 12px 0 12px' : '24px 48px 0 48px',
@@ -265,14 +265,14 @@ export function PlayerScreen() {
             onClick={handleGoBack}
             variant="ghost"
             size="sm"
-            icon={<Icon name={icons.back} size={18} color={theme.colors.accent} />}
+            icon={<Icon name={icons.back} size={18} color={'var(--gt-accent)'} />}
           >
             Trở về
           </ActionButton>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <FavoriteButton movie={movie} variant="icon" size="sm" />
             {currentEpisode && (
-              <MetaBadge value={`Đang phát: Tập ${currentEpisode.name}`} color={theme.colors.accent} />
+              <MetaBadge value={`Đang phát: Tập ${currentEpisode.name}`} color={'var(--gt-accent)'} />
             )}
             <ThemeToggle />
           </div>
@@ -285,23 +285,23 @@ export function PlayerScreen() {
               onClick={handleGoBack}
               variant="ghost"
               size="sm"
-              icon={<Icon name={icons.back} size={20} color={theme.colors.accent} />}
+              icon={<Icon name={icons.back} size={20} color={'var(--gt-accent)'} />}
             >
               Trở về
             </ActionButton>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '28px', fontWeight: 800, color: theme.colors.textPrimary, margin: 0, letterSpacing: '-0.01em' }}>
+                <h1 style={{ fontSize: '28px', fontWeight: 800, color: 'var(--gt-text-primary)', margin: 0, letterSpacing: '-0.01em' }}>
                   {movie.name}
                 </h1>
                 {movie.original_name && (
-                  <span style={{ fontSize: '16px', color: theme.colors.textMuted, fontStyle: 'italic' }}>
+                  <span style={{ fontSize: '16px', color: 'var(--gt-text-muted)', fontStyle: 'italic' }}>
                     ({movie.original_name})
                   </span>
                 )}
               </div>
               {currentEpisode && (
-                <div style={{ marginTop: '2px', fontSize: '15px', color: theme.colors.accent, fontWeight: 600 }}>
+                <div style={{ marginTop: '2px', fontSize: '15px', color: 'var(--gt-accent)', fontWeight: 600 }}>
                   Đang phát: Tập {currentEpisode.name}
                 </div>
               )}
@@ -312,10 +312,10 @@ export function PlayerScreen() {
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
             <FavoriteButton movie={movie} size="md" />
             <ThemeToggle />
-            {movie.quality && <MetaBadge value={movie.quality} color={theme.colors.accent} />}
-            {movie.language && <MetaBadge value={movie.language} color={theme.colors.success} />}
-            {movie.time && <MetaBadge value={movie.time} color={theme.colors.warning} />}
-            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={theme.colors.violet} />}
+            {movie.quality && <MetaBadge value={movie.quality} color={'var(--gt-accent)'} />}
+            {movie.language && <MetaBadge value={movie.language} color={'var(--gt-success)'} />}
+            {movie.time && <MetaBadge value={movie.time} color={'var(--gt-warning)'} />}
+            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={'var(--gt-violet)'} />}
           </div>
         </div>
       )}
@@ -330,7 +330,7 @@ export function PlayerScreen() {
         backgroundColor: '#000',
         borderRadius: isMobile ? theme.radius.md : theme.radius.xl,
         overflow: 'hidden',
-        border: `1px solid ${theme.colors.borderLight}`,
+        border: `1px solid ${'var(--gt-border-light)'}`,
         boxShadow: theme.shadow.lg,
         position: 'relative',
         margin: '0 auto',
@@ -346,8 +346,8 @@ export function PlayerScreen() {
           />
         ) : (
           <div style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
-            <Icon name={icons.warning} size={28} color={theme.colors.error} />
-            <span style={{ color: theme.colors.error, fontSize: '15px', fontWeight: 600 }}>Nguồn phát video chưa sẵn sàng.</span>
+            <Icon name={icons.warning} size={28} color={'var(--gt-error)'} />
+            <span style={{ color: 'var(--gt-error)', fontSize: '15px', fontWeight: 600 }}>Nguồn phát video chưa sẵn sàng.</span>
           </div>
         )}
       </div>
@@ -358,26 +358,26 @@ export function PlayerScreen() {
           display: 'flex',
           flexDirection: 'column',
           gap: '8px',
-          backgroundColor: theme.colors.bgPrimary,
+          backgroundColor: 'var(--gt-bg-primary)',
           padding: '14px 16px',
           borderRadius: theme.radius.lg,
-          border: `1px solid ${theme.colors.border}`,
+          border: `1px solid ${'var(--gt-border)'}`,
           width: '100%',
           boxSizing: 'border-box',
         }}>
-          <h1 style={{ fontSize: '19px', fontWeight: 800, color: theme.colors.textPrimary, margin: 0, lineHeight: 1.35 }}>
+          <h1 style={{ fontSize: '19px', fontWeight: 800, color: 'var(--gt-text-primary)', margin: 0, lineHeight: 1.35 }}>
             {movie.name}
           </h1>
           {movie.original_name && (
-            <div style={{ fontSize: '13px', color: theme.colors.textMuted, fontStyle: 'italic' }}>
+            <div style={{ fontSize: '13px', color: 'var(--gt-text-muted)', fontStyle: 'italic' }}>
               ({movie.original_name})
             </div>
           )}
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '4px' }}>
-            {movie.quality && <MetaBadge value={movie.quality} color={theme.colors.accent} />}
-            {movie.language && <MetaBadge value={movie.language} color={theme.colors.success} />}
-            {movie.time && <MetaBadge value={movie.time} color={theme.colors.warning} />}
-            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={theme.colors.violet} />}
+            {movie.quality && <MetaBadge value={movie.quality} color={'var(--gt-accent)'} />}
+            {movie.language && <MetaBadge value={movie.language} color={'var(--gt-success)'} />}
+            {movie.time && <MetaBadge value={movie.time} color={'var(--gt-warning)'} />}
+            {movie.current_episode && <MetaBadge label="Tình trạng" value={movie.current_episode} color={'var(--gt-violet)'} />}
           </div>
         </div>
       )}
@@ -387,17 +387,17 @@ export function PlayerScreen() {
         width: '100%',
         maxWidth: '1280px',
         margin: '0 auto',
-        backgroundColor: theme.colors.bgPrimary,
+        backgroundColor: 'var(--gt-bg-primary)',
         padding: isMobile ? '16px' : '28px',
         borderRadius: isMobile ? theme.radius.lg : theme.radius.xl,
-        border: `1px solid ${theme.colors.border}`,
+        border: `1px solid ${'var(--gt-border)'}`,
         display: 'flex',
         flexDirection: 'column',
         gap: isMobile ? '14px' : '20px',
         boxSizing: 'border-box',
       }}>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: isMobile ? '14px' : '16px', fontWeight: 700, color: theme.colors.textPrimary }}>Nguồn Server:</span>
+          <span style={{ fontSize: isMobile ? '14px' : '16px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>Nguồn Server:</span>
           {movie.episodes.map((server, idx) => (
             <ServerButton
               key={server.server_name}
@@ -415,7 +415,7 @@ export function PlayerScreen() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {/* Header Row: Episode List Label & Sort Order Controls */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: isMobile ? '14px' : '16px', fontWeight: 700, color: theme.colors.textPrimary }}>
+            <span style={{ fontSize: isMobile ? '14px' : '16px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>
               Danh sách tập phim ({activeServer?.items.length || 0} tập):
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -426,10 +426,10 @@ export function PlayerScreen() {
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   padding: isMobile ? '4px 10px' : '6px 12px',
                   borderRadius: theme.radius.sm,
-                  backgroundColor: sortOrder === 'asc' ? theme.colors.accent : theme.colors.bgElevated,
-                  color: sortOrder === 'asc' ? theme.colors.onAccent : theme.colors.textSecondary,
+                  backgroundColor: sortOrder === 'asc' ? 'var(--gt-accent)' : 'var(--gt-bg-elevated)',
+                  color: sortOrder === 'asc' ? 'var(--gt-on-accent)' : 'var(--gt-text-secondary)',
                   border: '1px solid',
-                  borderColor: sortOrder === 'asc' ? theme.colors.accent : theme.colors.borderLight,
+                  borderColor: sortOrder === 'asc' ? 'var(--gt-accent)' : 'var(--gt-border-light)',
                   cursor: 'pointer',
                   fontWeight: 600,
                   fontSize: isMobile ? '12px' : '13px',
@@ -446,10 +446,10 @@ export function PlayerScreen() {
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   padding: isMobile ? '4px 10px' : '6px 12px',
                   borderRadius: theme.radius.sm,
-                  backgroundColor: sortOrder === 'desc' ? theme.colors.accent : theme.colors.bgElevated,
-                  color: sortOrder === 'desc' ? theme.colors.onAccent : theme.colors.textSecondary,
+                  backgroundColor: sortOrder === 'desc' ? 'var(--gt-accent)' : 'var(--gt-bg-elevated)',
+                  color: sortOrder === 'desc' ? 'var(--gt-on-accent)' : 'var(--gt-text-secondary)',
                   border: '1px solid',
-                  borderColor: sortOrder === 'desc' ? theme.colors.accent : theme.colors.borderLight,
+                  borderColor: sortOrder === 'desc' ? 'var(--gt-accent)' : 'var(--gt-border-light)',
                   cursor: 'pointer',
                   fontWeight: 600,
                   fontSize: isMobile ? '12px' : '13px',
@@ -491,10 +491,10 @@ export function PlayerScreen() {
         width: '100%',
         maxWidth: '1280px',
         margin: '0 auto',
-        backgroundColor: theme.colors.bgPrimary,
+        backgroundColor: 'var(--gt-bg-primary)',
         padding: isMobile ? '16px' : '32px',
         borderRadius: isMobile ? theme.radius.lg : theme.radius.xl,
-        border: `1px solid ${theme.colors.border}`,
+        border: `1px solid ${'var(--gt-border)'}`,
         display: 'flex',
         flexDirection: 'column',
         gap: isMobile ? '18px' : '28px',
@@ -517,7 +517,7 @@ export function PlayerScreen() {
               height: isMobile ? '175px' : '260px',
               objectFit: 'cover',
               borderRadius: theme.radius.lg,
-              border: `1px solid ${theme.colors.borderLight}`,
+              border: `1px solid ${'var(--gt-border-light)'}`,
               flexShrink: 0,
               boxShadow: theme.shadow.md,
             }}
@@ -525,7 +525,7 @@ export function PlayerScreen() {
 
           {/* Right Column: Metadata Grid */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: isMobile ? '10px' : '16px', minWidth: 0 }}>
-            <h2 style={{ fontSize: isMobile ? '18px' : '24px', fontWeight: 700, color: theme.colors.textPrimary, margin: 0 }}>
+            <h2 style={{ fontSize: isMobile ? '18px' : '24px', fontWeight: 700, color: 'var(--gt-text-primary)', margin: 0 }}>
               Thông tin phim
             </h2>
 
@@ -534,34 +534,34 @@ export function PlayerScreen() {
               display: 'grid',
               gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(240px, 1fr))',
               gap: isMobile ? '6px 10px' : '12px 16px',
-              backgroundColor: theme.colors.bgSecondary,
+              backgroundColor: 'var(--gt-bg-secondary)',
               padding: isMobile ? '12px' : '20px',
               borderRadius: theme.radius.md,
-              border: `1px solid ${theme.colors.border}`,
+              border: `1px solid ${'var(--gt-border)'}`,
               fontSize: isMobile ? '13px' : '14px',
             }}>
               {movie.original_name && (
                 <div>
-                  <span style={{ color: theme.colors.textMuted }}>Tên gốc: </span>
-                  <span style={{ color: theme.colors.textPrimary, fontWeight: 600 }}>{movie.original_name}</span>
+                  <span style={{ color: 'var(--gt-text-muted)' }}>Tên gốc: </span>
+                  <span style={{ color: 'var(--gt-text-primary)', fontWeight: 600 }}>{movie.original_name}</span>
                 </div>
               )}
               {movie.director && (
                 <div>
-                  <span style={{ color: theme.colors.textMuted }}>Đạo diễn: </span>
-                  <span style={{ color: theme.colors.textPrimary, fontWeight: 600 }}>{movie.director}</span>
+                  <span style={{ color: 'var(--gt-text-muted)' }}>Đạo diễn: </span>
+                  <span style={{ color: 'var(--gt-text-primary)', fontWeight: 600 }}>{movie.director}</span>
                 </div>
               )}
               {movie.casts && (
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <span style={{ color: theme.colors.textMuted }}>Diễn viên: </span>
-                  <span style={{ color: theme.colors.textPrimary, fontWeight: 600 }}>{movie.casts}</span>
+                  <span style={{ color: 'var(--gt-text-muted)' }}>Diễn viên: </span>
+                  <span style={{ color: 'var(--gt-text-primary)', fontWeight: 600 }}>{movie.casts}</span>
                 </div>
               )}
               {categoriesList.map((catGroup) => (
                 <div key={catGroup.groupName}>
-                  <span style={{ color: theme.colors.textMuted }}>{catGroup.groupName}: </span>
-                  <span style={{ color: theme.colors.accent, fontWeight: 600 }}>{catGroup.items.join(', ')}</span>
+                  <span style={{ color: 'var(--gt-text-muted)' }}>{catGroup.groupName}: </span>
+                  <span style={{ color: 'var(--gt-accent)', fontWeight: 600 }}>{catGroup.items.join(', ')}</span>
                 </div>
               ))}
             </div>
@@ -570,18 +570,18 @@ export function PlayerScreen() {
 
         {/* Row 2: Full Detailed Description (Below Row 1) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
-          <span style={{ fontSize: isMobile ? '15px' : '17px', fontWeight: 700, color: theme.colors.textPrimary }}>
+          <span style={{ fontSize: isMobile ? '15px' : '17px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>
             Nội dung chi tiết:
           </span>
           <div
             style={{
               fontSize: isMobile ? '13px' : '15px',
-              color: theme.colors.textSecondary,
+              color: 'var(--gt-text-secondary)',
               lineHeight: 1.65,
-              backgroundColor: theme.colors.bgSecondary,
+              backgroundColor: 'var(--gt-bg-secondary)',
               padding: isMobile ? '14px' : '20px',
               borderRadius: theme.radius.md,
-              border: `1px solid ${theme.colors.border}`,
+              border: `1px solid ${'var(--gt-border)'}`,
             }}
             dangerouslySetInnerHTML={{ __html: movie.description }}
           />

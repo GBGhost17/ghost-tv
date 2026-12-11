@@ -48,17 +48,17 @@ export function FavoriteButton({
   };
   const fontSize = size === 'sm' ? '12.5px' : size === 'lg' ? '15px' : '13.5px';
 
-  const heartColor = favorited || isHovered ? theme.colors.favorite : theme.colors.textSecondary;
+  const heartColor = favorited || isHovered ? 'var(--gt-favorite)' : 'var(--gt-text-secondary)';
   const background = favorited
-    ? theme.colors.favoriteSoft
+    ? 'var(--gt-favorite-soft)'
     : isHovered
-      ? theme.colors.bgHoverLight
-      : theme.colors.bgElevated;
+      ? 'var(--gt-bg-hover-light)'
+      : 'var(--gt-bg-elevated)';
   const borderColor = favorited
-    ? theme.colors.favorite
+    ? 'var(--gt-favorite)'
     : isHovered
-      ? theme.colors.favoriteSoft
-      : theme.colors.borderLight;
+      ? 'var(--gt-favorite-soft)'
+      : 'var(--gt-border-light)';
 
   if (variant === 'icon') {
     return (
@@ -83,7 +83,7 @@ export function FavoriteButton({
           outline: 'none',
           transition: `all ${theme.transition.fast}`,
           transform: isAnimating ? 'scale(1.2)' : isHovered ? 'scale(1.08)' : 'scale(1)',
-          boxShadow: favorited ? `0 0 12px ${theme.colors.favoriteSoft}` : theme.shadow.sm,
+          boxShadow: favorited ? `0 0 12px ${'var(--gt-favorite-soft)'}` : theme.shadow.sm,
           ...style,
         }}
       >
@@ -114,14 +114,14 @@ export function FavoriteButton({
         border: '1px solid',
         borderColor,
         borderRadius: theme.radius.sm,
-        color: favorited ? theme.colors.favoriteText : isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+        color: favorited ? 'var(--gt-favorite-text)' : isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
         cursor: 'pointer',
         fontWeight: 600,
         fontSize,
         outline: 'none',
         transition: `all ${theme.transition.normal}`,
         transform: isAnimating ? 'scale(1.05)' : isHovered ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: favorited ? `0 0 14px ${theme.colors.favoriteSoft}` : theme.shadow.sm,
+        boxShadow: favorited ? `0 0 14px ${'var(--gt-favorite-soft)'}` : theme.shadow.sm,
         ...style,
       }}
     >

@@ -69,9 +69,9 @@ export function FavoritesTab() {
             gap: '16px',
             flexWrap: 'wrap',
             padding: '12px 18px',
-            backgroundColor: theme.colors.bgPrimary,
+            backgroundColor: 'var(--gt-bg-primary)',
             borderRadius: theme.radius.lg,
-            border: `1px solid ${theme.colors.border}`,
+            border: `1px solid ${'var(--gt-border)'}`,
           }}
         >
           {/* Left: Count Badge & Search input */}
@@ -83,14 +83,14 @@ export function FavoritesTab() {
                 gap: '6px',
                 padding: '6px 14px',
                 borderRadius: theme.radius.full,
-                backgroundColor: theme.colors.favoriteSoft,
-                border: `1px solid ${theme.colors.favorite}`,
-                color: theme.colors.favoriteText,
+                backgroundColor: 'var(--gt-favorite-soft)',
+                border: `1px solid ${'var(--gt-favorite)'}`,
+                color: 'var(--gt-favorite-text)',
                 fontSize: '13px',
                 fontWeight: 700,
               }}
             >
-              <Icon name={icons.heart} size={16} color={theme.colors.favorite} />
+              <Icon name={icons.heart} size={16} color={'var(--gt-favorite)'} />
               {favorites.length} phim đã lưu
             </span>
 
@@ -118,7 +118,7 @@ export function FavoritesTab() {
                 }}
               />
               <div style={{ position: 'absolute', left: '10px', pointerEvents: 'none', display: 'flex' }}>
-                <Icon name={icons.search} size={15} color={theme.colors.textMuted} />
+                <Icon name={icons.search} size={15} color={'var(--gt-text-muted)'} />
               </div>
               {searchQuery && (
                 <button
@@ -132,10 +132,10 @@ export function FavoritesTab() {
                     cursor: 'pointer',
                     padding: 0,
                     display: 'flex',
-                    color: theme.colors.textMuted,
+                    color: 'var(--gt-text-muted)',
                   }}
                 >
-                  <Icon name={icons.clear} size={14} color={theme.colors.textMuted} />
+                  <Icon name={icons.clear} size={14} color={'var(--gt-text-muted)'} />
                 </button>
               )}
             </div>
@@ -144,7 +144,7 @@ export function FavoritesTab() {
           {/* Right: Sort Dropdown & Clear All Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '13px', color: theme.colors.textMuted }}>Sắp xếp:</span>
+              <span style={{ fontSize: '13px', color: 'var(--gt-text-muted)' }}>Sắp xếp:</span>
               <select
                 className="form-field"
                 value={sortOrder}
@@ -170,8 +170,8 @@ export function FavoritesTab() {
                   onClick={handleClearAll}
                   style={{
                     padding: '6px 12px',
-                    backgroundColor: theme.colors.error,
-                    color: theme.colors.onAccent,
+                    backgroundColor: 'var(--gt-error)',
+                    color: 'var(--gt-on-accent)',
                     border: 'none',
                     borderRadius: theme.radius.sm,
                     fontSize: '12.5px',
@@ -186,9 +186,9 @@ export function FavoritesTab() {
                   onClick={() => setConfirmClear(false)}
                   style={{
                     padding: '6px 10px',
-                    backgroundColor: theme.colors.bgElevated,
-                    color: theme.colors.textSecondary,
-                    border: `1px solid ${theme.colors.borderLight}`,
+                    backgroundColor: 'var(--gt-bg-elevated)',
+                    color: 'var(--gt-text-secondary)',
+                    border: `1px solid ${'var(--gt-border-light)'}`,
                     borderRadius: theme.radius.sm,
                     fontSize: '12.5px',
                     cursor: 'pointer',
@@ -208,20 +208,20 @@ export function FavoritesTab() {
                   gap: '6px',
                   padding: '7px 12px',
                   backgroundColor: 'transparent',
-                  color: theme.colors.textMuted,
-                  border: `1px solid ${theme.colors.borderLight}`,
+                  color: 'var(--gt-text-muted)',
+                  border: `1px solid ${'var(--gt-border-light)'}`,
                   borderRadius: theme.radius.sm,
                   fontSize: '12.5px',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = theme.colors.error;
-                  e.currentTarget.style.borderColor = theme.colors.error;
+                  e.currentTarget.style.color = 'var(--gt-error)';
+                  e.currentTarget.style.borderColor = 'var(--gt-error)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.color = theme.colors.textMuted;
-                  e.currentTarget.style.borderColor = theme.colors.borderLight;
+                  e.currentTarget.style.color = 'var(--gt-text-muted)';
+                  e.currentTarget.style.borderColor = 'var(--gt-border-light)';
                 }}
               >
                 <Icon name={icons.trash} size={15} color="currentColor" />
@@ -255,18 +255,18 @@ export function FavoritesTab() {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '60px 20px',
-            backgroundColor: theme.colors.bgPrimary,
+            backgroundColor: 'var(--gt-bg-primary)',
             borderRadius: theme.radius.xl,
-            border: `1px solid ${theme.colors.border}`,
+            border: `1px solid ${'var(--gt-border)'}`,
             textAlign: 'center',
             gap: '14px',
           }}
         >
-          <Icon name={icons.search} size={40} color={theme.colors.textMuted} />
-          <h3 style={{ fontSize: '18px', fontWeight: 700, color: theme.colors.textPrimary, margin: 0 }}>
+          <Icon name={icons.search} size={40} color={'var(--gt-text-muted)'} />
+          <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--gt-text-primary)', margin: 0 }}>
             Không tìm thấy phim phù hợp
           </h3>
-          <p style={{ fontSize: '14px', color: theme.colors.textMuted, margin: 0, maxWidth: '400px' }}>
+          <p style={{ fontSize: '14px', color: 'var(--gt-text-muted)', margin: 0, maxWidth: '400px' }}>
             Không có phim yêu thích nào khớp với từ khóa "{searchQuery}".
           </p>
           <ActionButton onClick={() => setSearchQuery('')} size="sm">
@@ -282,9 +282,9 @@ export function FavoritesTab() {
             alignItems: 'center',
             justifyContent: 'center',
             padding: '80px 20px',
-            backgroundColor: theme.colors.bgPrimary,
+            backgroundColor: 'var(--gt-bg-primary)',
             borderRadius: theme.radius.xl,
-            border: `1px dashed ${theme.colors.borderLight}`,
+            border: `1px dashed ${'var(--gt-border-light)'}`,
             textAlign: 'center',
             gap: '16px',
             boxSizing: 'border-box',
@@ -295,32 +295,32 @@ export function FavoritesTab() {
               width: '80px',
               height: '80px',
               borderRadius: '50%',
-              backgroundColor: theme.colors.favoriteSoft,
-              border: `1px solid ${theme.colors.favorite}`,
+              backgroundColor: 'var(--gt-favorite-soft)',
+              border: `1px solid ${'var(--gt-favorite)'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: `0 0 24px ${theme.colors.favoriteSoft}`,
+              boxShadow: `0 0 24px ${'var(--gt-favorite-soft)'}`,
             }}
           >
-            <Icon name={icons.heartOutline} size={42} color={theme.colors.favorite} />
+            <Icon name={icons.heartOutline} size={42} color={'var(--gt-favorite)'} />
           </div>
 
-          <h2 style={{ fontSize: '24px', fontWeight: 800, color: theme.colors.textPrimary, margin: 0 }}>
+          <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--gt-text-primary)', margin: 0 }}>
             Chưa có phim trong danh sách yêu thích
           </h2>
 
           <p
             style={{
               fontSize: '15px',
-              color: theme.colors.textMuted,
+              color: 'var(--gt-text-muted)',
               margin: 0,
               maxWidth: '460px',
               lineHeight: 1.6,
             }}
           >
             Lưu lại những bộ phim bạn yêu thích để dễ dàng theo dõi và xem lại bất cứ lúc nào bằng cách bấm vào nút{' '}
-            <strong style={{ color: theme.colors.favoriteText }}>"Yêu thích"</strong> tại trang xem phim.
+            <strong style={{ color: 'var(--gt-favorite-text)' }}>"Yêu thích"</strong> tại trang xem phim.
           </p>
 
           <div style={{ marginTop: '12px' }}>
@@ -328,7 +328,7 @@ export function FavoritesTab() {
               onClick={() => navigate('/movies')}
               variant="primary"
               size="lg"
-              icon={<Icon name={icons.film} size={20} color={theme.colors.onAccent} />}
+              icon={<Icon name={icons.film} size={20} color={'var(--gt-on-accent)'} />}
             >
               Khám phá kho phim ngay
             </ActionButton>

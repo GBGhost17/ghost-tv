@@ -142,7 +142,7 @@ export function HomeTab() {
       {catalogMovies.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: theme.spacing.md }}>
           <h2 className="section-title">
-            <Icon name={icons.library} size={22} color={theme.colors.accent} />
+            <Icon name={icons.library} size={22} color={'var(--gt-accent)'} />
             Kho Phim Tổng Hợp
           </h2>
           <div className="movie-grid">
@@ -161,7 +161,7 @@ export function HomeTab() {
                 Xem thêm
               </ActionButton>
             ) : (
-              <span style={{ color: theme.colors.textMuted, fontSize: '15px' }}>
+              <span style={{ color: 'var(--gt-text-muted)', fontSize: '15px' }}>
                 Đã hiển thị toàn bộ.
               </span>
             )}

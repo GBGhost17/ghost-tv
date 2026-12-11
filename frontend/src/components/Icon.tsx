@@ -1,5 +1,4 @@
 import { fallbackIcon, localIcons } from '../styles/resources';
-import { theme } from '../styles/theme';
 
 interface IconProps {
   /** Icon name from the local registry (see `icons` below). */
@@ -18,7 +17,7 @@ interface IconProps {
  * is involved, which keeps the UI fully functional when external services are
  * unavailable. Unknown names degrade to a neutral bundled glyph.
  */
-export function Icon({ name, size = 24, color = theme.colors.textPrimary, className, spin }: IconProps) {
+export function Icon({ name, size = 24, color = 'var(--gt-text-primary)', className, spin }: IconProps) {
   const svg = localIcons[name] ?? fallbackIcon;
   const classes = `icon-img${spin ? ' icon-spin' : ''}${className ? ` ${className}` : ''}`;
 

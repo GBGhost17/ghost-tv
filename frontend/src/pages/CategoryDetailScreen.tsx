@@ -6,7 +6,6 @@ import { MovieCard } from '../components/MovieCard';
 import { PageHeader } from '../components/PageHeader';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ActionButton } from '../components/ui/ActionButton';
-import { theme } from '../styles/theme';
 
 export function CategoryDetailScreen() {
   const { type, slug } = useParams<{ type: 'genre' | 'country'; slug: string }>();
@@ -88,7 +87,7 @@ export function CategoryDetailScreen() {
             Xem thêm
           </ActionButton>
         ) : !hasMore && movies.length > 0 ? (
-          <span style={{ color: theme.colors.textMuted, fontSize: '15px' }}>Đã hiển thị toàn bộ phim.</span>
+          <span style={{ color: 'var(--gt-text-muted)', fontSize: '15px' }}>Đã hiển thị toàn bộ phim.</span>
         ) : null}
       </div>
     </div>

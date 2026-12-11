@@ -25,26 +25,26 @@ export function ActionButton({
   const fontSize = { sm: '14px', md: '16px', lg: '18px' };
 
   const background = {
-    primary: isHovered ? theme.colors.accentStrong : theme.colors.accent,
-    secondary: isHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
-    ghost: isHovered ? theme.colors.bgHover : 'transparent',
-    soft: isHovered ? theme.colors.accentHover : theme.colors.accentSoft,
+    primary: isHovered ? 'var(--gt-accent-strong)' : 'var(--gt-accent)',
+    secondary: isHovered ? 'var(--gt-bg-hover-light)' : 'var(--gt-bg-elevated)',
+    ghost: isHovered ? 'var(--gt-bg-hover)' : 'transparent',
+    soft: isHovered ? 'var(--gt-accent-hover)' : 'var(--gt-accent-soft)',
   };
 
   const foreground = {
-    primary: theme.colors.onAccent,
-    secondary: isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
-    ghost: isHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
-    soft: isHovered ? theme.colors.accentStrong : theme.colors.accent,
+    primary: 'var(--gt-on-accent)',
+    secondary: isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
+    ghost: isHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
+    soft: isHovered ? 'var(--gt-accent-strong)' : 'var(--gt-accent)',
   };
 
   const borderColor = variant === 'ghost'
-    ? (isHovered ? theme.colors.borderLight : 'transparent')
+    ? (isHovered ? 'var(--gt-border-light)' : 'transparent')
     : variant === 'primary'
-      ? theme.colors.accent
+      ? 'var(--gt-accent)'
       : variant === 'soft'
-        ? theme.colors.accentSoft
-        : theme.colors.borderLight;
+        ? 'var(--gt-accent-soft)'
+        : 'var(--gt-border-light)';
 
   return (
     <button

@@ -34,7 +34,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingBottom: '18px',
-        borderBottom: `1px solid ${theme.colors.border}`,
+        borderBottom: `1px solid ${'var(--gt-border)'}`,
         marginBottom: theme.spacing.md,
         gap: '16px',
         flexWrap: 'wrap',
@@ -54,9 +54,9 @@ export const PageHeader: FC<PageHeaderProps> = ({
               alignItems: 'center',
               gap: '8px',
               padding: '8px 16px',
-              backgroundColor: isBackHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
-              color: isBackHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
-              border: `1px solid ${theme.colors.borderLight}`,
+              backgroundColor: isBackHovered ? 'var(--gt-bg-hover-light)' : 'var(--gt-bg-elevated)',
+              color: isBackHovered ? 'var(--gt-text-primary)' : 'var(--gt-text-secondary)',
+              border: `1px solid ${'var(--gt-border-light)'}`,
               borderRadius: theme.radius.sm,
               cursor: 'pointer',
               fontWeight: 600,
@@ -65,23 +65,23 @@ export const PageHeader: FC<PageHeaderProps> = ({
               transition: `all ${theme.transition.normal}`,
             }}
           >
-            <Icon name={icons.back} size={18} color={theme.colors.accent} />
+            <Icon name={icons.back} size={18} color={'var(--gt-accent)'} />
             <span>Trở về</span>
           </button>
         )}
 
         {icon && (
           <div className="page-header-icon" style={{ margin: 0 }}>
-            <Icon name={icon} size={28} color={theme.colors.accent} />
+            <Icon name={icon} size={28} color={'var(--gt-accent)'} />
           </div>
         )}
 
         <div>
-          <h1 style={{ fontSize: '30px', fontWeight: 800, color: theme.colors.textPrimary, margin: 0, letterSpacing: '-0.01em' }}>
+          <h1 style={{ fontSize: '30px', fontWeight: 800, color: 'var(--gt-text-primary)', margin: 0, letterSpacing: '-0.01em' }}>
             {title}
           </h1>
           {subtitle && (
-            <p style={{ fontSize: '14px', color: theme.colors.textSecondary, margin: '4px 0 0' }}>
+            <p style={{ fontSize: '14px', color: 'var(--gt-text-secondary)', margin: '4px 0 0' }}>
               {subtitle}
             </p>
           )}
@@ -92,8 +92,8 @@ export const PageHeader: FC<PageHeaderProps> = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginLeft: 'auto', paddingRight: '16px', flexWrap: 'wrap' }}>
         {showGreeting && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', textAlign: 'right' }}>
-            <span style={{ fontSize: '15px', color: theme.colors.accent, fontWeight: 600 }}>Xin chào,</span>
-            <span style={{ fontSize: '18px', fontWeight: 700, color: theme.colors.textPrimary }}>Chúc bạn xem phim vui vẻ!</span>
+            <span style={{ fontSize: '15px', color: 'var(--gt-accent)', fontWeight: 600 }}>Xin chào,</span>
+            <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>Chúc bạn xem phim vui vẻ!</span>
           </div>
         )}
 

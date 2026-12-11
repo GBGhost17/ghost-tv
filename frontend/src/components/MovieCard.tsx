@@ -25,10 +25,10 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
       style={{
         width: '100%',
         aspectRatio: '210 / 310',
-        backgroundColor: theme.colors.bgSecondary,
+        backgroundColor: 'var(--gt-bg-secondary)',
         borderRadius: theme.radius.md,
         border: '1px solid',
-        borderColor: isHovered ? theme.colors.accent : theme.colors.border,
+        borderColor: isHovered ? 'var(--gt-accent)' : 'var(--gt-border)',
         transform: isHovered ? 'translateY(-4px) scale(1.015)' : 'translateY(0) scale(1)',
         boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
         transition: `all ${theme.transition.smooth}`,
@@ -50,13 +50,13 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            backgroundColor: theme.colors.bgElevated,
+            backgroundColor: 'var(--gt-bg-elevated)',
             transition: `transform ${theme.transition.smooth}`,
             transform: isHovered ? 'scale(1.05)' : 'scale(1)',
           }}
         />
         <div className="movie-card-overlay">
-          <Icon name={icons.play} size={36} color={theme.colors.accent} />
+          <Icon name={icons.play} size={36} color={'var(--gt-accent)'} />
         </div>
         {onRemove && (
           <button
@@ -75,24 +75,24 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
               width: '32px',
               height: '32px',
               borderRadius: theme.radius.full,
-              backgroundColor: theme.colors.overlay,
+              backgroundColor: 'var(--gt-overlay)',
               backdropFilter: 'blur(4px)',
-              border: `1px solid ${theme.colors.favorite}`,
+              border: `1px solid ${'var(--gt-favorite)'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: theme.colors.favorite,
+              color: 'var(--gt-favorite)',
               transition: `all ${theme.transition.fast}`,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = theme.colors.favorite;
-              e.currentTarget.style.color = theme.colors.onAccent;
+              e.currentTarget.style.backgroundColor = 'var(--gt-favorite)';
+              e.currentTarget.style.color = 'var(--gt-on-accent)';
               e.currentTarget.style.transform = 'scale(1.1)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = theme.colors.overlay;
-              e.currentTarget.style.color = theme.colors.favorite;
+              e.currentTarget.style.backgroundColor = 'var(--gt-overlay)';
+              e.currentTarget.style.color = 'var(--gt-favorite)';
               e.currentTarget.style.transform = 'scale(1)';
             }}
           >
@@ -103,7 +103,7 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
       <div
         style={{
           padding: '8px 10px',
-          backgroundColor: isHovered ? theme.colors.bgElevated : theme.colors.bgSecondary,
+          backgroundColor: isHovered ? 'var(--gt-bg-elevated)' : 'var(--gt-bg-secondary)',
           transition: `background-color ${theme.transition.normal}`,
           flex: 1,
           display: 'flex',
@@ -120,7 +120,7 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
             fontSize: '12.5px',
             fontWeight: 600,
             textAlign: 'center',
-            color: theme.colors.textPrimary,
+            color: 'var(--gt-text-primary)',
             display: '-webkit-box',
             WebkitLineClamp: 2,
             WebkitBoxOrient: 'vertical',

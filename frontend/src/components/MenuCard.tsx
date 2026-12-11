@@ -22,8 +22,8 @@ export function MenuCard({ title, subtitle, icon, onEnter }: MenuCardProps) {
         height: '250px',
         borderRadius: theme.radius.xl,
         border: '1px solid',
-        borderColor: isHovered ? theme.colors.accent : theme.colors.border,
-        backgroundColor: isHovered ? theme.colors.bgElevated : theme.colors.bgPrimary,
+        borderColor: isHovered ? 'var(--gt-accent)' : 'var(--gt-border)',
+        backgroundColor: isHovered ? 'var(--gt-bg-elevated)' : 'var(--gt-bg-primary)',
         transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
         boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
         transition: `all ${theme.transition.normal}`,
@@ -37,8 +37,8 @@ export function MenuCard({ title, subtitle, icon, onEnter }: MenuCardProps) {
     >
       <span style={{ fontSize: '48px', lineHeight: 1 }}>{icon}</span>
       <div style={{ textAlign: 'center' }}>
-        <h2 style={{ fontSize: '24px', fontWeight: 700, color: theme.colors.textPrimary, marginBottom: '5px' }}>{title}</h2>
-        <p style={{ fontSize: '14px', color: theme.colors.textSecondary }}>{subtitle}</p>
+        <h2 style={{ fontSize: '24px', fontWeight: 700, color: 'var(--gt-text-primary)', marginBottom: '5px' }}>{title}</h2>
+        <p style={{ fontSize: '14px', color: 'var(--gt-text-secondary)' }}>{subtitle}</p>
       </div>
     </div>
   );

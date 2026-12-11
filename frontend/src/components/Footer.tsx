@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
-import { theme } from '../styles/theme';
 
 export function Footer() {
   return (
     <footer style={{
       width: '100%',
-      backgroundColor: theme.colors.bgPrimary,
-      borderTop: `1px solid ${theme.colors.border}`,
+      backgroundColor: 'var(--gt-bg-primary)',
+      borderTop: `1px solid ${'var(--gt-border)'}`,
       padding: '40px 48px calc(48px + env(safe-area-inset-bottom, 24px))',
       marginTop: '60px',
       boxSizing: 'border-box',
@@ -37,14 +36,14 @@ export function Footer() {
                   height: '42px', 
                   objectFit: 'contain', 
                   display: 'block',
-                  filter: `drop-shadow(0 8px 16px ${theme.colors.accentSoft})`
+                  filter: `drop-shadow(0 8px 16px ${'var(--gt-accent-soft)'})`
                 }} 
               />
-              <span style={{ fontSize: '20px', fontWeight: 800, color: theme.colors.textPrimary, letterSpacing: '0.5px' }}>
+              <span style={{ fontSize: '20px', fontWeight: 800, color: 'var(--gt-text-primary)', letterSpacing: '0.5px' }}>
                 GHOST TV
               </span>
             </div>
-            <p style={{ fontSize: '14px', color: theme.colors.textMuted, lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: '14px', color: 'var(--gt-text-muted)', lineHeight: 1.6, margin: 0 }}>
               Nền tảng xem phim trực tuyến hiện đại với giao diện tối ưu, mượt mà, cập nhật liên tục các bộ phim mới nhất trên mọi thiết bị.
             </p>
           </div>
@@ -52,7 +51,7 @@ export function Footer() {
           {/* Quick Navigation Links */}
           <div style={{ display: 'flex', gap: '48px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '15px', fontWeight: 700, color: theme.colors.textPrimary }}>Khám phá</span>
+              <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>Khám phá</span>
               <Link to="/movies" className="footer-link">Trang chủ</Link>
               <Link to="/movies/favorites" className="footer-link">Phim Yêu Thích</Link>
               <Link to="/movies/single" className="footer-link">Phim Lẻ</Link>
@@ -60,7 +59,7 @@ export function Footer() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <span style={{ fontSize: '15px', fontWeight: 700, color: theme.colors.textPrimary }}>Danh mục</span>
+              <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--gt-text-primary)' }}>Danh mục</span>
               <Link to="/movies/genres" className="footer-link">Thể loại</Link>
               <Link to="/movies/countries" className="footer-link">Quốc gia</Link>
             </div>
@@ -68,7 +67,7 @@ export function Footer() {
         </div>
 
         {/* Divider */}
-        <div style={{ width: '100%', height: '1px', backgroundColor: theme.colors.border }} />
+        <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--gt-border)' }} />
 
         {/* Bottom Disclaimer & Copyright */}
         <div style={{
@@ -78,7 +77,7 @@ export function Footer() {
           flexWrap: 'wrap',
           gap: '16px',
           fontSize: '13px',
-          color: theme.colors.textMuted,
+          color: 'var(--gt-text-muted)',
         }}>
           <div>
             © {new Date().getFullYear()} Ghost TV. All rights reserved.

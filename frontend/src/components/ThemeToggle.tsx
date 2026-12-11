@@ -27,8 +27,8 @@ export function ThemeToggle() {
         flexShrink: 0,
         padding: 0,
         borderRadius: theme.radius.full,
-        backgroundColor: isHovered ? theme.colors.accentSoft : theme.colors.bgElevated,
-        border: `1px solid ${isHovered ? theme.colors.accent : theme.colors.borderLight}`,
+        backgroundColor: isHovered ? 'var(--gt-accent-soft)' : 'var(--gt-bg-elevated)',
+        border: `1px solid ${isHovered ? 'var(--gt-accent)' : 'var(--gt-border-light)'}`,
         cursor: 'pointer',
         transition: `all ${theme.transition.normal}`,
         transform: isHovered ? 'translateY(-1px)' : 'translateY(0)',
@@ -37,7 +37,7 @@ export function ThemeToggle() {
       <Icon
         name={nextMode === 'light' ? icons.sun : icons.moon}
         size={19}
-        color={theme.colors.accent}
+        color={'var(--gt-accent)'}
       />
     </button>
   );
