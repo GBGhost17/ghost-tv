@@ -4,37 +4,13 @@ import { OFFICIAL_GENRES } from '../../services/api';
 import type { CategoryItem } from '../../services/api';
 import { Icon, icons } from '../../components/Icon';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { genreIconNames } from '../../styles/resources';
 import { theme } from '../../styles/theme';
-
-/** Genre glyphs are mapped to the bundled local icon set (no CDN calls). */
-const GENRE_ICONS: Record<string, string> = {
-  'hanh-dong': icons.fire,
-  'phieu-luu': icons.globe,
-  'hoat-hinh': icons.play,
-  'phim-hai': icons.wave,
-  'hinh-su': icons.film,
-  'tai-lieu': icons.library,
-  'chinh-kich': icons.genres,
-  'gia-dinh': icons.home,
-  'gia-tuong': icons.fire,
-  'lich-su': icons.library,
-  'kinh-di': icons.warning,
-  'phim-nhac': icons.wave,
-  'bi-an': icons.search,
-  'lang-man': icons.heart,
-  'khoa-hoc-vien-tuong': icons.globe,
-  'gay-can': icons.fire,
-  'chien-tranh': icons.fire,
-  'tam-ly': icons.genres,
-  'tinh-cam': icons.heart,
-  'co-trang': icons.library,
-  'mien-tay': icons.globe,
-};
 
 function GenreBox({ genre }: { genre: CategoryItem }) {
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
-  const iconName = GENRE_ICONS[genre.slug] || icons.genres;
+  const iconName = genreIconNames[genre.slug] || icons.genres;
 
   const handleClick = () => {
     navigate(`/movies/category/genre/${genre.slug}?name=${encodeURIComponent(genre.name)}`);

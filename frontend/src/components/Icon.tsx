@@ -54,6 +54,7 @@ export const icons = {
   forward: 'mdi:arrow-right',
   settings: 'mdi:cog-outline',
   wave: 'mdi:hand-wave-outline',
+  watching: 'custom:watching',
   fire: 'mdi:fire',
   play: 'mdi:play-circle-outline',
   library: 'mdi:bookshelf',

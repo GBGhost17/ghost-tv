@@ -4,11 +4,13 @@ import { OFFICIAL_COUNTRIES } from '../../services/api';
 import type { CategoryItem } from '../../services/api';
 import { Icon, icons } from '../../components/Icon';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { countryIconNames } from '../../styles/resources';
 import { theme } from '../../styles/theme';
 
 function CountryBox({ country }: { country: CategoryItem }) {
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
+  const iconName = countryIconNames[country.slug] || icons.globe;
 
   const handleClick = () => {
     navigate(`/movies/category/country/${country.slug}?name=${encodeURIComponent(country.name)}`);
@@ -53,7 +55,7 @@ function CountryBox({ country }: { country: CategoryItem }) {
         transition: `all ${theme.transition.normal}`,
       }}>
         <Icon
-          name={icons.globe}
+          name={iconName}
           size={26}
           color={isHovered ? theme.colors.accent : theme.colors.textSecondary}
         />

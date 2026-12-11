@@ -104,7 +104,7 @@ export function HomeTab() {
       {watchingMovies.length > 0 && (
         <HorizontalMovieRow
           title="Phim đang xem"
-          iconName={icons.play}
+          iconName={icons.watching}
           movies={watchingMovies}
           onSelectMovie={openMovie}
         />

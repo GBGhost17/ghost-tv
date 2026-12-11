@@ -18,6 +18,17 @@ markup, so:
 `PosterImage` (`src/components/PosterImage.tsx`) uses the local poster
 placeholder defined in `resources.ts` whenever a remote movie thumbnail fails.
 
+## Dedicated icon sets
+
+Distinct items use distinct icons instead of sharing a generic glyph:
+
+- `genre-*.svg` — one icon per genre (sword for action, compass for adventure,
+  mask for drama, ghost for horror, rocket for sci-fi, etc.). The slug-to-icon
+  mapping lives in `genreIconNames` in `resources.ts`.
+- `flag-*.svg` — one flag per country, registered in `countryIconNames`.
+- `watching.svg` — the "Phim đang xem" shelf, separate from the generic `play`
+  action icon used on movie cards.
+
 ## Adding an icon
 
 1. Add a monochrome SVG using `currentColor` to this directory.

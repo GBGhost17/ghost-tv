@@ -35,6 +35,48 @@ import settings from '../assets/icons/settings.svg?raw';
 import trash from '../assets/icons/trash.svg?raw';
 import warning from '../assets/icons/warning.svg?raw';
 import wave from '../assets/icons/wave.svg?raw';
+import watching from '../assets/icons/watching.svg?raw';
+
+/* One dedicated icon per genre (see genreIconNames below). */
+import genreAction from '../assets/icons/genre-action.svg?raw';
+import genreAdventure from '../assets/icons/genre-adventure.svg?raw';
+import genreAnimation from '../assets/icons/genre-animation.svg?raw';
+import genreComedy from '../assets/icons/genre-comedy.svg?raw';
+import genreCrime from '../assets/icons/genre-crime.svg?raw';
+import genreDocumentary from '../assets/icons/genre-documentary.svg?raw';
+import genreDrama from '../assets/icons/genre-drama.svg?raw';
+import genreEmotion from '../assets/icons/genre-emotion.svg?raw';
+import genreFamily from '../assets/icons/genre-family.svg?raw';
+import genreFantasy from '../assets/icons/genre-fantasy.svg?raw';
+import genreHistory from '../assets/icons/genre-history.svg?raw';
+import genreHorror from '../assets/icons/genre-horror.svg?raw';
+import genreMusic from '../assets/icons/genre-music.svg?raw';
+import genreMystery from '../assets/icons/genre-mystery.svg?raw';
+import genrePeriod from '../assets/icons/genre-period.svg?raw';
+import genrePsychology from '../assets/icons/genre-psychology.svg?raw';
+import genreRomance from '../assets/icons/genre-romance.svg?raw';
+import genreScifi from '../assets/icons/genre-scifi.svg?raw';
+import genreThriller from '../assets/icons/genre-thriller.svg?raw';
+import genreWar from '../assets/icons/genre-war.svg?raw';
+import genreWestern from '../assets/icons/genre-western.svg?raw';
+
+/* One dedicated flag icon per country (see countryIconNames below). */
+import flagUs from '../assets/icons/flag-us.svg?raw';
+import flagGb from '../assets/icons/flag-gb.svg?raw';
+import flagCn from '../assets/icons/flag-cn.svg?raw';
+import flagId from '../assets/icons/flag-id.svg?raw';
+import flagVn from '../assets/icons/flag-vn.svg?raw';
+import flagFr from '../assets/icons/flag-fr.svg?raw';
+import flagHk from '../assets/icons/flag-hk.svg?raw';
+import flagKr from '../assets/icons/flag-kr.svg?raw';
+import flagJp from '../assets/icons/flag-jp.svg?raw';
+import flagTh from '../assets/icons/flag-th.svg?raw';
+import flagTw from '../assets/icons/flag-tw.svg?raw';
+import flagRu from '../assets/icons/flag-ru.svg?raw';
+import flagNl from '../assets/icons/flag-nl.svg?raw';
+import flagPh from '../assets/icons/flag-ph.svg?raw';
+import flagIn from '../assets/icons/flag-in.svg?raw';
+import flagUn from '../assets/icons/flag-un.svg?raw';
 
 /** Icon registry keyed by the same names used throughout the app. */
 export const localIcons: Record<string, string> = {
@@ -62,6 +104,91 @@ export const localIcons: Record<string, string> = {
   'mdi:trash-can-outline': trash,
   'mdi:alert-circle-outline': warning,
   'mdi:hand-wave-outline': wave,
+
+  'custom:watching': watching,
+  'custom:genre-action': genreAction,
+  'custom:genre-adventure': genreAdventure,
+  'custom:genre-animation': genreAnimation,
+  'custom:genre-comedy': genreComedy,
+  'custom:genre-crime': genreCrime,
+  'custom:genre-documentary': genreDocumentary,
+  'custom:genre-drama': genreDrama,
+  'custom:genre-emotion': genreEmotion,
+  'custom:genre-family': genreFamily,
+  'custom:genre-fantasy': genreFantasy,
+  'custom:genre-history': genreHistory,
+  'custom:genre-horror': genreHorror,
+  'custom:genre-music': genreMusic,
+  'custom:genre-mystery': genreMystery,
+  'custom:genre-period': genrePeriod,
+  'custom:genre-psychology': genrePsychology,
+  'custom:genre-romance': genreRomance,
+  'custom:genre-scifi': genreScifi,
+  'custom:genre-thriller': genreThriller,
+  'custom:genre-war': genreWar,
+  'custom:genre-western': genreWestern,
+
+  'custom:flag-us': flagUs,
+  'custom:flag-gb': flagGb,
+  'custom:flag-cn': flagCn,
+  'custom:flag-id': flagId,
+  'custom:flag-vn': flagVn,
+  'custom:flag-fr': flagFr,
+  'custom:flag-hk': flagHk,
+  'custom:flag-kr': flagKr,
+  'custom:flag-jp': flagJp,
+  'custom:flag-th': flagTh,
+  'custom:flag-tw': flagTw,
+  'custom:flag-ru': flagRu,
+  'custom:flag-nl': flagNl,
+  'custom:flag-ph': flagPh,
+  'custom:flag-in': flagIn,
+  'custom:flag-un': flagUn,
+};
+
+/** Dedicated genre icon for each official genre slug. */
+export const genreIconNames: Record<string, string> = {
+  'hanh-dong': 'custom:genre-action',
+  'phieu-luu': 'custom:genre-adventure',
+  'hoat-hinh': 'custom:genre-animation',
+  'phim-hai': 'custom:genre-comedy',
+  'hinh-su': 'custom:genre-crime',
+  'tai-lieu': 'custom:genre-documentary',
+  'chinh-kich': 'custom:genre-drama',
+  'gia-dinh': 'custom:genre-family',
+  'gia-tuong': 'custom:genre-fantasy',
+  'lich-su': 'custom:genre-history',
+  'kinh-di': 'custom:genre-horror',
+  'phim-nhac': 'custom:genre-music',
+  'bi-an': 'custom:genre-mystery',
+  'lang-man': 'custom:genre-romance',
+  'khoa-hoc-vien-tuong': 'custom:genre-scifi',
+  'gay-can': 'custom:genre-thriller',
+  'chien-tranh': 'custom:genre-war',
+  'tam-ly': 'custom:genre-psychology',
+  'tinh-cam': 'custom:genre-emotion',
+  'co-trang': 'custom:genre-period',
+  'mien-tay': 'custom:genre-western',
+};
+
+/** Dedicated flag icon for each official country slug. */
+export const countryIconNames: Record<string, string> = {
+  'au-my': 'custom:flag-us',
+  'anh': 'custom:flag-gb',
+  'trung-quoc': 'custom:flag-cn',
+  'indonesia': 'custom:flag-id',
+  'viet-nam': 'custom:flag-vn',
+  'phap': 'custom:flag-fr',
+  'hong-kong': 'custom:flag-hk',
+  'han-quoc': 'custom:flag-kr',
+  'nhat-ban': 'custom:flag-jp',
+  'thai-lan': 'custom:flag-th',
+  'dai-loan': 'custom:flag-tw',
+  'nga': 'custom:flag-ru',
+  'ha-lan': 'custom:flag-nl',
+  'philippines': 'custom:flag-ph',
+  'an-do': 'custom:flag-in',
+  'quoc-gia-khac': 'custom:flag-un',
 };
 
 /** Neutral glyph rendered for any icon name that is not in the local set. */
