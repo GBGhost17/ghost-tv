@@ -5,7 +5,7 @@ const MAX_PULL = 96;
 const DEFAULT_THRESHOLD = 64;
 
 interface PullToRefreshOptions {
-  /** Only track the gesture on mobile layouts. */
+  /** Enabled on touch devices (phone/tablet), disabled on desktop PCs. */
   enabled: boolean;
   /** Pull distance required to trigger a refresh. */
   threshold?: number;

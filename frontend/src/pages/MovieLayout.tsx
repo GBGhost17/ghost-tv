@@ -11,8 +11,18 @@ import { clearSingleCache } from './tabs/SingleMoviesTab';
 import { clearSeriesCache } from './tabs/SeriesMoviesTab';
 import { theme } from '../styles/theme';
 
+/** Pull-to-refresh is for touch devices (phone/tablet), not desktop PCs. */
+function canPullToRefresh(): boolean {
+  if (typeof window === 'undefined') return false;
+  const isCompact = window.innerWidth < 1024;
+  const isTouch = typeof window.matchMedia === 'function'
+    && window.matchMedia('(pointer: coarse)').matches;
+  return isCompact || isTouch;
+}
+
 export function MovieLayout() {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
+  const [refreshEnabled, setRefreshEnabled] = useState(canPullToRefresh);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -21,6 +31,7 @@ export function MovieLayout() {
     const handleResize = () => {
       const mobile = window.innerWidth < 768;
       setIsMobile(mobile);
+      setRefreshEnabled(canPullToRefresh());
       if (!mobile) setIsSidebarOpen(false);
     };
     window.addEventListener('resize', handleResize);
@@ -42,7 +53,7 @@ export function MovieLayout() {
     onTouchMove,
     onTouchEnd,
     onTouchCancel,
-  } = usePullToRefresh(scrollRef, handleRefresh, { enabled: isMobile });
+  } = usePullToRefresh(scrollRef, handleRefresh, { enabled: refreshEnabled });
 
   const showIndicator = pullDistance > 0 || isRefreshing;
 
