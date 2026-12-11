@@ -27,10 +27,12 @@ import library from '../assets/icons/library.svg?raw';
 import loading from '../assets/icons/loading.svg?raw';
 import logo from '../assets/icons/logo.svg?raw';
 import menu from '../assets/icons/menu.svg?raw';
+import moon from '../assets/icons/moon.svg?raw';
 import movie from '../assets/icons/movie.svg?raw';
 import play from '../assets/icons/play.svg?raw';
 import search from '../assets/icons/search.svg?raw';
 import series from '../assets/icons/series.svg?raw';
+import sun from '../assets/icons/sun.svg?raw';
 import settings from '../assets/icons/settings.svg?raw';
 import trash from '../assets/icons/trash.svg?raw';
 import warning from '../assets/icons/warning.svg?raw';
@@ -100,6 +102,8 @@ export const localIcons: Record<string, string> = {
   'mdi:play-circle-outline': play,
   'mdi:magnify': search,
   'mdi:television-classic': series,
+  'custom:sun': sun,
+  'custom:moon': moon,
   'mdi:cog-outline': settings,
   'mdi:trash-can-outline': trash,
   'mdi:alert-circle-outline': warning,

@@ -28,6 +28,8 @@ Distinct items use distinct icons instead of sharing a generic glyph:
 - `flag-*.svg` — one flag per country, registered in `countryIconNames`.
 - `watching.svg` — the "Phim đang xem" shelf, separate from the generic `play`
   action icon used on movie cards.
+- `sun.svg` / `moon.svg` — the theme switch, showing the mode the next click
+  will activate.
 
 ## Adding an icon
 

@@ -10,6 +10,7 @@ import { useDraggableScroll } from '../hooks/useDraggableScroll';
 import { saveToHistory, getHistoryItemBySlug } from '../services/history';
 import { Footer } from '../components/Footer';
 import { FavoriteButton } from '../components/ui/FavoriteButton';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { PosterImage } from '../components/PosterImage';
 
 function ServerButton({ label, isSelected, onClick, isMobile }: { label: string; isSelected: boolean; onClick: () => void; isMobile?: boolean }) {
@@ -273,6 +274,7 @@ export function PlayerScreen() {
             {currentEpisode && (
               <MetaBadge value={`Đang phát: Tập ${currentEpisode.name}`} color={theme.colors.accent} />
             )}
+            <ThemeToggle />
           </div>
         </div>
       ) : (
@@ -309,6 +311,7 @@ export function PlayerScreen() {
           {/* Quick Badges & Favorite Button */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
             <FavoriteButton movie={movie} size="md" />
+            <ThemeToggle />
             {movie.quality && <MetaBadge value={movie.quality} color={theme.colors.accent} />}
             {movie.language && <MetaBadge value={movie.language} color={theme.colors.success} />}
             {movie.time && <MetaBadge value={movie.time} color={theme.colors.warning} />}
@@ -323,7 +326,8 @@ export function PlayerScreen() {
         maxWidth: isMobile ? '100%' : '860px',
         aspectRatio: '16 / 9',
         flexShrink: 0,
-        backgroundColor: theme.colors.bgDeep,
+        /* Media surface stays dark in both theme modes. */
+        backgroundColor: '#000',
         borderRadius: isMobile ? theme.radius.md : theme.radius.xl,
         overflow: 'hidden',
         border: `1px solid ${theme.colors.borderLight}`,

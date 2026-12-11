@@ -5,6 +5,7 @@ import { PageTransition } from '../components/PageTransition';
 import { Footer } from '../components/Footer';
 import { Icon, icons } from '../components/Icon';
 import { HeaderSearchBar } from '../components/HeaderSearchBar';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { clearHomeCache } from './tabs/HomeTab';
 import { clearSingleCache } from './tabs/SingleMoviesTab';
@@ -142,9 +143,9 @@ export function MovieLayout() {
               <HeaderSearchBar />
             </div>
 
-            {/* Right: Ghost TV logo icon ONLY (Mobile only) */}
-            {isMobile && (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexShrink: 0 }}>
+            {/* Right: theme switch (all sizes) + logo on mobile */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+              {isMobile && (
                 <img
                   src="/favicon.svg"
                   alt="Ghost TV Logo"
@@ -155,8 +156,9 @@ export function MovieLayout() {
                     filter: `drop-shadow(0 2px 8px ${theme.colors.accentSoft})`,
                   }}
                 />
-              </div>
-            )}
+              )}
+              <ThemeToggle />
+            </div>
           </header>
 
           {/* Pull-to-refresh indicator */}

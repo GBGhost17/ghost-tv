@@ -49,6 +49,8 @@ export const icons = {
   genres: 'mdi:theater',
   movie: 'mdi:movie-open-outline',
   series: 'mdi:television-classic',
+  sun: 'custom:sun',
+  moon: 'custom:moon',
   country: 'mdi:earth',
   back: 'mdi:arrow-left',
   forward: 'mdi:arrow-right',

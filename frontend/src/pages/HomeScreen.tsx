@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon, icons } from '../components/Icon';
 import { Footer } from '../components/Footer';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { theme } from '../styles/theme';
 
 interface HomeCardProps {
@@ -91,8 +92,12 @@ export function HomeScreen() {
       backgroundColor: theme.colors.bgDeep,
       backgroundImage: `radial-gradient(ellipse at 15% 20%, ${theme.colors.bgElevated} 0%, ${theme.colors.bgDeep} 65%)`,
       display: 'flex', flexDirection: 'column',
-      boxSizing: 'border-box', overflowY: 'auto',
+      boxSizing: 'border-box', overflowY: 'auto', position: 'relative',
     }}>
+      {/* Theme switch, top-right of the landing page */}
+      <div style={{ position: 'absolute', top: '18px', right: '18px', zIndex: 10 }}>
+        <ThemeToggle />
+      </div>
       <div style={{
         flex: 1, display: 'flex', flexDirection: 'column',
         justifyContent: 'center', alignItems: 'center',
