@@ -106,6 +106,7 @@ export function FavoritesTab() {
               }}
             >
               <input
+                className="form-field"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -113,13 +114,7 @@ export function FavoritesTab() {
                 style={{
                   width: '100%',
                   padding: '7px 12px 7px 32px',
-                  backgroundColor: theme.colors.bgElevated,
-                  border: `1px solid ${theme.colors.borderLight}`,
-                  borderRadius: theme.radius.sm,
-                  color: theme.colors.textPrimary,
                   fontSize: '13px',
-                  outline: 'none',
-                  fontFamily: 'inherit',
                 }}
               />
               <div style={{ position: 'absolute', left: '10px', pointerEvents: 'none', display: 'flex' }}>
@@ -151,19 +146,14 @@ export function FavoritesTab() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ fontSize: '13px', color: theme.colors.textMuted }}>Sắp xếp:</span>
               <select
+                className="form-field"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value as 'newest' | 'oldest' | 'name')}
                 style={{
-                  backgroundColor: theme.colors.bgElevated,
-                  color: theme.colors.textPrimary,
-                  border: `1px solid ${theme.colors.borderLight}`,
-                  borderRadius: theme.radius.sm,
                   padding: '7px 12px',
                   fontSize: '13px',
                   fontWeight: 600,
-                  outline: 'none',
                   cursor: 'pointer',
-                  fontFamily: 'inherit',
                 }}
               >
                 <option value="newest">Mới thêm gần đây</option>
@@ -338,7 +328,7 @@ export function FavoritesTab() {
               onClick={() => navigate('/movies')}
               variant="primary"
               size="lg"
-              icon={<Icon name={icons.film} size={20} color={theme.colors.bgDeep} />}
+              icon={<Icon name={icons.film} size={20} color={theme.colors.onAccent} />}
             >
               Khám phá kho phim ngay
             </ActionButton>

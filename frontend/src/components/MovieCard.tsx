@@ -30,7 +30,7 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
         border: '1px solid',
         borderColor: isHovered ? theme.colors.accent : theme.colors.border,
         transform: isHovered ? 'translateY(-4px) scale(1.015)' : 'translateY(0) scale(1)',
-        boxShadow: isHovered ? theme.shadow.lg : theme.shadow.sm,
+        boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
         transition: `all ${theme.transition.smooth}`,
         cursor: 'pointer',
         display: 'flex',
@@ -75,9 +75,9 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
               width: '32px',
               height: '32px',
               borderRadius: theme.radius.full,
-              backgroundColor: 'rgba(7, 11, 20, 0.82)',
+              backgroundColor: theme.colors.overlay,
               backdropFilter: 'blur(4px)',
-              border: `1px solid ${theme.colors.favoriteSoft}`,
+              border: `1px solid ${theme.colors.favorite}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -91,7 +91,7 @@ export function MovieCard({ title, thumbUrl, onEnter, style, className, onRemove
               e.currentTarget.style.transform = 'scale(1.1)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(7, 11, 20, 0.82)';
+              e.currentTarget.style.backgroundColor = theme.colors.overlay;
               e.currentTarget.style.color = theme.colors.favorite;
               e.currentTarget.style.transform = 'scale(1)';
             }}

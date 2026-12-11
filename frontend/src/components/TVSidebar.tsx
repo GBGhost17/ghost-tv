@@ -86,7 +86,7 @@ export function TVSidebar({ isOpen = false, onClose, isMobile = false }: TVSideb
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(7, 11, 20, 0.78)',
+            backgroundColor: theme.colors.overlay,
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
             zIndex: 90,

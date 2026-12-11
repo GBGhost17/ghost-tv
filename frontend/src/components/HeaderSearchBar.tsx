@@ -100,7 +100,7 @@ export function HeaderSearchBar() {
           borderColor: isFocused ? theme.colors.accent : theme.colors.borderLight,
           borderRadius: theme.radius.full,
           padding: '4px 14px',
-          boxShadow: isFocused ? `0 0 12px ${theme.colors.accent}30` : 'none',
+          boxShadow: isFocused ? `0 0 0 3px ${theme.colors.accentSoft}` : 'none',
           transition: `all ${theme.transition.normal}`,
           width: '100%',
           boxSizing: 'border-box',

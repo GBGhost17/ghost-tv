@@ -19,6 +19,7 @@
   --gt-text-secondary: #a7b6cc;
   --gt-text-muted: #8294ae;
   --gt-text-dim: #5f718c;
+  --gt-overlay: rgba(7, 11, 20, 0.8);
   --gt-border: #1f2d47;
   --gt-border-light: #31445f;
   --gt-error: #fb7185;
@@ -74,6 +75,22 @@ button,
 input,
 select {
   font-family: inherit;
+}
+
+/* Shared look and focus behavior for every text input and select. */
+.form-field {
+  background-color: var(--gt-bg-elevated);
+  color: var(--gt-text-primary);
+  border: 1px solid var(--gt-border-light);
+  border-radius: var(--gt-radius-sm);
+  box-shadow: var(--gt-shadow-sm);
+  outline: none;
+  transition: border-color var(--gt-transition), box-shadow var(--gt-transition);
+}
+
+.form-field:focus {
+  border-color: var(--gt-accent);
+  box-shadow: 0 0 0 3px var(--gt-accent-soft);
 }
 
 footer a:hover {

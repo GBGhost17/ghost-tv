@@ -194,7 +194,11 @@ export const countryIconNames: Record<string, string> = {
 /** Neutral glyph rendered for any icon name that is not in the local set. */
 export const fallbackIcon = fallback;
 
-/** Inline SVG placeholder used whenever a remote movie poster fails to load. */
+/** Inline SVG placeholder used whenever a remote movie poster fails to load.
+ *  Its colors mirror the bgElevated / bgPrimary / borderLight / textMuted
+ *  tokens: a data URI cannot inherit CSS custom properties, so the values
+ *  are written here explicitly and must be kept in sync with theme.ts. */
+
 export const posterFallback = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 310">
     <defs>

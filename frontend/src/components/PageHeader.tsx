@@ -55,8 +55,8 @@ export const PageHeader: FC<PageHeaderProps> = ({
               gap: '8px',
               padding: '8px 16px',
               backgroundColor: isBackHovered ? theme.colors.bgHoverLight : theme.colors.bgElevated,
-              color: isBackHovered ? theme.colors.accent : theme.colors.textPrimary,
-              border: `1px solid ${isBackHovered ? theme.colors.accent : theme.colors.borderLight}`,
+              color: isBackHovered ? theme.colors.textPrimary : theme.colors.textSecondary,
+              border: `1px solid ${theme.colors.borderLight}`,
               borderRadius: theme.radius.sm,
               cursor: 'pointer',
               fontWeight: 600,
@@ -65,7 +65,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
               transition: `all ${theme.transition.normal}`,
             }}
           >
-            <Icon name={icons.back} size={18} color={isBackHovered ? theme.colors.accent : theme.colors.textPrimary} />
+            <Icon name={icons.back} size={18} color={theme.colors.accent} />
             <span>Trở về</span>
           </button>
         )}
@@ -99,20 +99,14 @@ export const PageHeader: FC<PageHeaderProps> = ({
 
         {showYearFilter && (
           <select
+            className="form-field"
             value={selectedYear}
             onChange={(e) => onYearChange?.(e.target.value)}
             style={{
-              backgroundColor: theme.colors.bgElevated,
-              color: theme.colors.textPrimary,
-              border: `1px solid ${theme.colors.borderLight}`,
-              borderRadius: theme.radius.sm,
               padding: '9px 16px',
               fontSize: '14px',
               fontWeight: 600,
-              outline: 'none',
               cursor: 'pointer',
-              boxShadow: theme.shadow.sm,
-              transition: `border-color ${theme.transition.normal}`,
             }}
           >
             <option value="all">Tất cả năm</option>

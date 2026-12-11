@@ -27,15 +27,15 @@ function HomeMenuCard({ title, subtitle, iconName, path, badge, accentColor }: H
         height: '220px',
         backgroundColor: theme.colors.bgPrimary,
         borderRadius: theme.radius.xl,
-        border: '2px solid',
+        border: '1px solid',
         borderColor: isHovered ? theme.colors.accent : theme.colors.border,
         padding: '28px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         cursor: 'pointer',
-        boxShadow: isHovered ? theme.shadow.lg : theme.shadow.sm,
-        transform: isHovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0) scale(1)',
+        boxShadow: isHovered ? theme.shadow.md : theme.shadow.sm,
+        transform: isHovered ? 'translateY(-4px) scale(1.015)' : 'translateY(0) scale(1)',
         transition: `all ${theme.transition.smooth}`,
         position: 'relative',
         overflow: 'hidden',
@@ -125,7 +125,7 @@ export function HomeScreen() {
               Chào mừng đến Ghost TV
             </h1>
           </div>
-          <p style={{ fontSize: '18px', color: theme.colors.textMuted, margin: 0 }}>
+          <p style={{ fontSize: '18px', color: theme.colors.textSecondary, margin: 0 }}>
             Hệ sinh thái giải trí đa nền tảng — chọn ứng dụng để bắt đầu.
           </p>
         </div>

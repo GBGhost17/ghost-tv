@@ -51,7 +51,6 @@ function CountryBox({ country }: { country: CategoryItem }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        boxShadow: isHovered ? theme.shadow.glow : 'none',
         transition: `all ${theme.transition.normal}`,
       }}>
         <Icon

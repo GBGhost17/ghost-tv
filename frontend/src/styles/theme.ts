@@ -30,6 +30,9 @@ export const theme = {
     textMuted: '#8294ae',
     textDim: '#5f718c',
 
+    /* Shared translucent scrim for drawers and floating controls. */
+    overlay: 'rgba(7, 11, 20, 0.8)',
+
     /* Separators are low contrast by design, but visible on every surface. */
     border: '#1f2d47',
     borderLight: '#31445f',
@@ -120,6 +123,7 @@ const CSS_VARIABLES: Record<string, string> = {
   '--gt-text-secondary': theme.colors.textSecondary,
   '--gt-text-muted': theme.colors.textMuted,
   '--gt-text-dim': theme.colors.textDim,
+  '--gt-overlay': theme.colors.overlay,
   '--gt-border': theme.colors.border,
   '--gt-border-light': theme.colors.borderLight,
   '--gt-error': theme.colors.error,
