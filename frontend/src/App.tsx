@@ -11,6 +11,7 @@ import { SeriesMoviesTab } from './pages/tabs/SeriesMoviesTab';
 import { CategoryDetailScreen } from './pages/CategoryDetailScreen';
 import { PlayerScreen } from './pages/PlayerScreen';
 import { Analytics } from '@vercel/analytics/react';
+import { useThemeMode } from './styles/themeModeContext';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -34,10 +35,14 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  // Context consumer: React always re-renders this subtree when the mode
+  // changes, so every inline style re-reads the new palette in place.
+  const { mode } = useThemeMode();
+
   return (
-    <>
+    <div data-theme-mode={mode} style={{ display: 'contents' }}>
       <AnimatedRoutes />
       <Analytics />
-    </>
-  )
+    </div>
+  );
 }
